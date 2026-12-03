@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060B20">
+<title>Tài liệu xem trước · Tập huấn AI agents 04/12/2026</title>
+<meta name="description" content="Buổi tập huấn MIỄN PHÍ. Ba việc chuẩn bị trong 5 phút và lịch buổi tập huấn ứng dụng AI agents, sáng thứ Sáu 04/12/2026 tại Trường Đại học Thành Đông.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --navy:#060B20; --sky:#000B37; --glass:#12204E;
+  --fg:#F5F7FC; --fg-rgb:245,247,252;
+  --amber:#F5A623; --gold:#FFD27A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--navy);color:var(--fg);
+  font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  font-size:18px;line-height:1.62;
+}
+a{color:var(--gold)}
+.khung{max-width:600px;margin:0 auto;padding:0 24px}
+
+/* ---------- Trang bìa ---------- */
+.bia{
+  position:relative;min-height:100vh;min-height:100svh;
+  background:var(--sky) url(anh/nen-cang-binh-minh.webp) center bottom/cover no-repeat;
+  display:flex;flex-direction:column;
+}
+.bia::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,11,32,.62) 0%,rgba(6,11,32,.28) 46%,rgba(6,11,32,0) 70%,rgba(6,11,32,.55) 100%)}
+.bia .khung{position:relative;width:100%;flex:1;display:flex;flex-direction:column;padding-top:26px;padding-bottom:30px}
+.don-vi{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.35;color:rgba(var(--fg-rgb),.86)}
+.don-vi img{width:40px;height:40px;object-fit:contain;flex:none}
+.don-vi span{display:block}
+.nhan{margin:44px 0 12px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+h1{
+  margin:0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
+  font-size:clamp(40px,11.5vw,62px);line-height:1.08;letter-spacing:-.01em;
+  background:linear-gradient(100deg,#FFE3A6 0%,var(--gold) 38%,var(--amber) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  padding-bottom:.08em;
+}
+.ten-buoi{margin:18px 0 0;font-size:19px;line-height:1.45;font-weight:500;max-width:22em}
+.noi{margin:16px 0 0;font-size:16px;line-height:1.5;color:rgba(var(--fg-rgb),.88)}
+.noi b{color:var(--fg);font-weight:600}
+.mien-phi{
+  margin:18px 0 0;padding:12px 16px;border-radius:14px;font-size:17px;line-height:1.45;
+  background:rgba(6,11,32,.55);border:1px solid rgba(255,210,122,.55);
+}
+.mien-phi b{color:var(--gold);font-weight:700;letter-spacing:.04em}
+.nut{
+  display:inline-block;margin-top:14px;padding:11px 18px;border-radius:999px;
+  border:1px solid rgba(255,210,122,.6);color:var(--gold);text-decoration:none;font-size:16px;font-weight:600;
+  background:rgba(6,11,32,.35);
+}
+.xuong{margin-top:auto;padding-top:40px;font-size:15px;color:rgba(var(--fg-rgb),.92);text-shadow:0 1px 10px rgba(6,11,32,.9)}
+.xuong b{color:var(--gold);font-weight:600}
+
+/* ---------- Các phần ---------- */
+section{padding:56px 0 8px}
+.so-phan{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+h2{
+  margin:0 0 22px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
+  font-size:clamp(30px,8.4vw,40px);line-height:1.14;color:var(--gold);
+}
+p{margin:0 0 14px}
+.mo{color:rgba(var(--fg-rgb),.82)}
+b,strong{font-weight:600}
+.vang{color:var(--gold)}
+
+/* Danh sách có số lớn */
+ol.buoc{list-style:none;margin:0;padding:0;counter-reset:b}
+ol.buoc>li{counter-increment:b;position:relative;padding:18px 0 18px 58px;border-top:1px solid rgba(255,210,122,.22)}
+ol.buoc>li:last-child{border-bottom:1px solid rgba(255,210,122,.22)}
+ol.buoc>li::before{
+  content:counter(b);position:absolute;left:0;top:10px;
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:46px;line-height:1;color:var(--amber);
+}
+ol.buoc b.dau{display:block;font-size:20px;line-height:1.3;margin-bottom:4px;color:var(--fg)}
+ol.buoc span{display:block;color:rgba(var(--fg-rgb),.84)}
+
+.ghi{
+  margin:22px 0 0;padding:16px 18px;border-radius:14px;background:var(--glass);
+  border:1px solid rgba(255,210,122,.18);font-size:17px;
+}
+.ghi b{color:var(--gold)}
+
+/* Lịch */
+ol.lich{list-style:none;margin:0;padding:0 0 0 2px}
+ol.lich li{position:relative;padding:0 0 22px 26px;border-left:1px solid rgba(255,210,122,.3)}
+ol.lich li:last-child{padding-bottom:0;border-left-color:transparent}
+ol.lich li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+ol.lich time{display:block;font-weight:700;color:var(--gold);font-size:17px;letter-spacing:.01em}
+ol.lich span{display:block;font-size:17px;line-height:1.5}
+ol.lich li.nhe span{color:rgba(var(--fg-rgb),.72)}
+ol.lich li.nhe::before{background:rgba(255,210,122,.45)}
+ol.lich em{display:inline-block;margin-top:6px;font-style:normal;font-size:14px;font-weight:600;color:var(--navy);background:var(--gold);padding:2px 10px;border-radius:999px}
+
+/* Từ ngữ */
+dl{margin:0}
+dt{font-weight:700;color:var(--gold);font-size:19px;margin-top:20px}
+dt:first-child{margin-top:0}
+dd{margin:4px 0 0;color:rgba(var(--fg-rgb),.86)}
+
+.cau-lon{
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
+  font-size:clamp(26px,7.4vw,34px);line-height:1.22;color:var(--fg);margin:0 0 18px;
+}
+.cau-lon span{color:var(--gold)}
+
+h3{margin:26px 0 6px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+ul.viec{margin:0;padding:0;list-style:none}
+ul.viec li{padding:12px 0;border-top:1px solid rgba(var(--fg-rgb),.14)}
+ul.viec li b{color:var(--fg)}
+ul.viec li span{color:rgba(var(--fg-rgb),.82)}
+
+footer{margin-top:64px;padding:28px 0 44px;border-top:1px solid rgba(255,210,122,.22);font-size:14px;line-height:1.55;color:rgba(var(--fg-rgb),.66)}
+footer p{margin:0 0 8px}
+
+@media (min-width:700px){
+  body{font-size:19px}
+  .bia .khung{padding-top:40px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .bia{min-height:auto;background:none}.bia::before{display:none}
+  h1,h2,.vang,dt,ol.lich time{color:#8a5a00;background:none;-webkit-text-fill-color:#8a5a00}
+  .nut,.xuong{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bia">
+  <div class="khung">
+    <div class="don-vi">
+      <img src="anh/logo-hiep-hoi.png" alt="Logo Hiệp hội Doanh nghiệp thành phố Hải Phòng">
+      <img src="anh/logo-truong.png" alt="Logo Trường Đại học Thành Đông">
+      <div><span>Hiệp hội Doanh nghiệp thành&nbsp;phố Hải&nbsp;Phòng</span><span>Trường Đại học Thành Đông</span></div>
+    </div>
+
+    <p class="nhan">Tài liệu xem trước</p>
+    <h1>Hẹn anh chị 7&nbsp;giờ&nbsp;30 sáng thứ&nbsp;Sáu.</h1>
+    <p class="ten-buoi">Tập huấn ứng dụng AI agents nâng cao hiệu quả quản trị &amp; điều hành doanh nghiệp</p>
+    <p class="noi"><b>Thứ Sáu 04/12/2026</b>, đón tiếp từ 7h15, bế mạc 11h30.<br>
+      Hội trường tầng 2 nhà A, Trường Đại học Thành Đông, số 3 Vũ Công Đán, phường Tứ Minh, thành phố Hải Phòng.</p>
+    <p class="mien-phi">Buổi tập huấn và 1 tháng đồng hành sau đó đều <b>MIỄN&nbsp;PHÍ</b>.</p>
+    <div><a class="nut" href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Th%C3%A0nh+%C4%90%C3%B4ng" target="_blank" rel="noopener">Mở bản đồ chỉ đường</a></div>
+
+    <p class="xuong">Đọc hết trang này mất khoảng <b>3 phút</b>. Kéo xuống ↓</p>
+  </div>
+</header>
+
+<main class="khung">
+
+  <section id="chuan-bi">
+    <p class="so-phan">Phần 1</p>
+    <h2>Trước khi đến: ba việc, năm phút.</h2>
+    <ol class="buoc">
+      <li><b class="dau">Mang điện thoại có Zalo, sạc đầy.</b>
+        <span>Điện thoại cần có mạng (4G hoặc Wi-Fi). Không cần mang máy tính. Không cần cài thêm ứng dụng nào.</span></li>
+      <li><b class="dau">Thử quét một mã QR bằng Zalo.</b>
+        <span>Trong buổi sẽ có vài mã QR chiếu trên màn hình. Cách quét ở ngay Phần 2.</span></li>
+      <li><b class="dau">Nghĩ sẵn một việc lặp lại.</b>
+        <span>Việc nào ở công ty anh chị ngày nào cũng làm đi làm lại và tốn giờ nhất? Ví dụ: trả lời khách hỏi giá trên Zalo, nhập hóa đơn vào sổ chi phí. Ghi vào điện thoại, kèm một câu anh chị muốn hỏi diễn giả.</span></li>
+    </ol>
+    <p class="ghi"><b>Toàn bộ buổi tập huấn và chương trình đồng hành 1 tháng sau đó đều MIỄN PHÍ.</b> Ban Tổ chức không thu bất kỳ khoản phí nào của anh chị.</p>
+    <p class="ghi"><b>Buổi này không thực hành trên máy và không dạy cài đặt.</b> Anh chị xem các nhân viên AI làm việc thật trên màn hình, tự nhắn thử qua Zalo, rồi hỏi diễn giả.</p>
+  </section>
+
+  <section id="quet-ma">
+    <p class="so-phan">Phần 2</p>
+    <h2>Cách quét mã QR bằng Zalo.</h2>
+    <ol class="buoc">
+      <li><b class="dau">Mở Zalo.</b>
+        <span>Ở màn hình danh sách tin nhắn.</span></li>
+      <li><b class="dau">Bấm biểu tượng mã QR.</b>
+        <span>Là ô vuông nhỏ ở góc trên bên phải, cạnh ô tìm kiếm.</span></li>
+      <li><b class="dau">Đưa máy vào mã, giữ yên.</b>
+        <span>Zalo tự nhận mã và mở trang hoặc mở cuộc trò chuyện.</span></li>
+    </ol>
+    <p class="ghi">Không tìm thấy biểu tượng? Mở <b>Camera</b> của điện thoại, hướng vào mã QR rồi bấm vào dòng chữ hiện ra trên màn hình.</p>
+  </section>
+
+  <section id="lich">
+    <p class="so-phan">Phần 3</p>
+    <h2>Sáng thứ Sáu có gì.</h2>
+    <ol class="lich">
+      <li class="nhe"><time>7h15 – 7h30</time><span>Đón tiếp đại biểu</span></li>
+      <li class="nhe"><time>7h30 – 7h40</time><span>Tuyên bố lý do, giới thiệu đại biểu. Khai mạc</span></li>
+      <li><time>7h40 – 8h00</time><span>Nhân viên AI agents có thể giúp doanh nghiệp giảm chi phí, tăng lợi nhuận và sức cạnh tranh như thế nào</span></li>
+      <li><time>8h00 – 9h15</time><span>Demo “nhân viên AI” ở các vị trí tiêu biểu: trợ lý cá nhân; bán hàng và chăm sóc khách hàng. Đại biểu tương tác trực tiếp qua Zalo để kiểm chứng</span><em>Cần điện thoại có Zalo</em></li>
+      <li class="nhe"><time>9h15 – 9h30</time><span>Giải lao</span></li>
+      <li><time>9h30 – 10h15</time><span>Demo “nhân viên AI” trong marketing, kế toán và pháp chế</span></li>
+      <li><time>10h15 – 10h35</time><span>Góc nhìn lãnh đạo: chi phí đầu tư, hiệu quả, an toàn dữ liệu và quy định pháp luật</span></li>
+      <li><time>10h35 – 11h20</time><span>Đại biểu trao đổi, hỏi đáp trực tiếp với diễn giả</span></li>
+      <li><time>11h20 – 11h30</time><span>Bước tiếp theo: doanh nghiệp cử đầu mối triển khai; chương trình đồng hành 1 tháng</span><em>Đồng hành 1 tháng: MIỄN PHÍ</em></li>
+      <li class="nhe"><time>11h30</time><span>Bế mạc</span></li>
+    </ol>
+  </section>
+
+  <section id="cau-hoi">
+    <p class="so-phan">Phần 4</p>
+    <h2>Một câu hỏi để mang theo.</h2>
+    <p class="cau-lon">Nhân viên AI <span>khác gì</span> ChatGPT anh chị đang dùng?</p>
+    <p>Nhiều anh chị đã quen mở ChatGPT hoặc Gemini ra, hỏi một câu và nhận câu trả lời. Cả buổi sáng sẽ trả lời câu hỏi trên bằng việc thật: năm nhân viên AI của một cửa hàng mẫu làm việc ngay trên màn hình.</p>
+    <p class="mo">Khi xem từng demo, anh chị thử tự hỏi: việc này ở công ty mình ai đang làm, mỗi tuần mất bao nhiêu giờ?</p>
+  </section>
+
+  <section id="tu-ngu">
+    <p class="so-phan">Phần 5</p>
+    <h2>Vài chữ sẽ nghe trong buổi.</h2>
+    <dl>
+      <dt>Chatbot</dt>
+      <dd>Công cụ hỏi và đáp như ChatGPT, Gemini bản web. Anh chị mở ra, gõ câu hỏi, nó trả lời bằng chữ.</dd>
+      <dt>Nhân viên AI (AI agents)</dt>
+      <dd>AI được giao hẳn một công việc, có sẵn tài liệu của công ty như bảng giá, chính sách, mẫu sổ. Nó tự làm tiếp các bước: ghi sổ, tạo file Excel, gửi tin Zalo. Người vẫn là người duyệt và quyết định.</dd>
+      <dt>Zalo bot</dt>
+      <dd>Một tài khoản Zalo do phần mềm trả lời tự động. Anh chị nhắn với nó như nhắn với một cửa hàng.</dd>
+      <dt>Demo</dt>
+      <dd>Phần chạy thật ngay trên màn hình để anh chị tận mắt xem.</dd>
+      <dt>Cà Phê Đồi Mây</dt>
+      <dd>Cửa hàng mẫu dùng trong các demo. Đây là doanh nghiệp không có thật; mọi tên, số liệu, số tài khoản của nó đều là mẫu.</dd>
+    </dl>
+  </section>
+
+  <section id="nhan-thu">
+    <p class="so-phan">Phần 6</p>
+    <h2>Khi nhắn thử với Zalo bot.</h2>
+    <ul class="viec">
+      <li><b>Dùng tên và số điện thoại giả.</b> <span>Đây là cửa hàng mẫu, anh chị không cần đưa thông tin thật.</span></li>
+      <li><b>Không chuyển tiền.</b> <span>Bot có thể gửi mã QR thanh toán để minh họa. Anh chị chỉ xem, không quét để trả tiền.</span></li>
+      <li><b>Cứ hỏi như một khách hàng khó tính.</b> <span>Hỏi giá, đặt nhiều món, hỏi ngoài lề. Diễn giả sẽ chiếu mã QR của bot và hướng dẫn trong phần demo từ 8h00.</span></li>
+    </ul>
+  </section>
+
+  <section id="mang-ve">
+    <p class="so-phan">Phần 7 · Xem lại sau buổi học</p>
+    <h2>Việc làm được ngay thứ Hai.</h2>
+    <p class="mo">Để sẵn ở đây cho anh chị tiện xem lại sau buổi học.</p>
+
+    <h3>Ba việc cho người trực tiếp làm</h3>
+    <ul class="viec">
+      <li><b>Chặn lộ dữ liệu (5 phút).</b> <span>Tắt huấn luyện trong Cài đặt của ChatGPT (mục Data controls) và Gemini (mục Nhật ký). Không dán vào AI: mật khẩu, căn cước công dân, tên và số điện thoại khách, giá vốn, hợp đồng mật.</span></li>
+      <li><b>Tóm tắt bằng giọng nói (10 phút).</b> <span>Mở Gemini miễn phí, bấm micro và đọc lệnh nhờ tóm tắt một công văn mới hoặc một hợp đồng đã xóa tên.</span></li>
+      <li><b>Viết một trang sổ tay (15 phút).</b> <span>Ghi vào điện thoại 10 câu khách hay hỏi, hoặc 5 điều khoản hay vướng, để làm chuẩn cho AI.</span></li>
+    </ul>
+
+    <h3>Ba việc cho lãnh đạo</h3>
+    <ul class="viec">
+      <li><b>Chọn một việc lặp lại</b> <span>tốn giờ nhất để thử trong 30 ngày. Việc lẻ, làm một lần thì dùng chat là đủ.</span></li>
+      <li><b>Cử một đầu mối</b> <span>và ban hành quy tắc dữ liệu dài một trang.</span></li>
+      <li><b>Đăng ký đồng hành 1 tháng, MIỄN PHÍ,</b> <span>với Trường Đại học Thành Đông. Cách đăng ký sẽ được thông báo ở cuối buổi.</span></li>
+    </ul>
+
+    <p class="cau-lon" style="margin-top:34px">Câu hỏi thì hỏi chatbot.<br><span>Công việc thì giao nhân viên AI.</span></p>
+  </section>
+
+  <footer>
+    <p>Tài liệu của Ban Tổ chức buổi tập huấn ngày 04/12/2026: Hiệp hội Doanh nghiệp thành phố Hải Phòng và Trường Đại học Thành Đông.</p>
+    <p>Trang này không thu thập thông tin của người xem. Ảnh nền do AI tạo. Cập nhật ngày 03/12/2026.</p>
+  </footer>
+
+</main>
+</body>
+</html>
