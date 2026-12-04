@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide 06 · Giảm chi phí. Tăng lợi nhuận. Tăng sức cạnh tranh.</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.scrim{background:
+  linear-gradient(90deg,rgba(var(--bg-rgb),.84) 0%,rgba(var(--bg-rgb),.7) 40%,rgba(var(--bg-rgb),.4) 58%,rgba(var(--bg-rgb),0) 74%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.55) 0%,rgba(var(--bg-rgb),0) 20%,rgba(var(--bg-rgb),0) 80%,rgba(var(--bg-rgb),.55) 100%)}
+
+.trio{position:absolute;left:var(--margin);top:132px;width:1100px;z-index:2}
+.trio .ht-kicker{margin-bottom:30px}
+.b{margin-bottom:52px}
+.big{font-size:96px;line-height:1.1;opacity:.26;transition:opacity .7s var(--ease-out)}
+.b.step-on .big{opacity:1}
+.big .ht-gold{font-style:normal}
+.proof{display:flex;align-items:center;gap:20px;margin-top:6px;font-size:32px;line-height:1.35;font-weight:500;color:var(--ink);
+  opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.proof i{flex:none;width:44px;height:3px;border-radius:2px;background:var(--accent)}
+.b.step-on .proof{opacity:1;transform:none;transition-delay:.25s}
+</style>
+</head>
+<body data-room="hall" data-image="assets/s6.webp,assets/s2.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move" data-parallax="-8,-5">
+      <div class="bg-kb" style="--kb-origin:74% 70%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Mở đầu</b></span><span>7h40 – 8h00</span></header>
+
+  <section class="trio">
+    <p class="ht-kicker anim" style="--d:.2s">Nhân viên AI giúp doanh nghiệp</p>
+
+    <div class="b" data-step="1" data-step-fx="none">
+      <h1 class="big"><span class="mask"><span class="line" style="--d:.3s">Giảm <span class="ht-gold">chi phí.</span></span></span></h1>
+      <p class="proof"><i></i>Nhập hóa đơn, soạn bản tin sáng: AI làm, người kiểm lại.</p>
+    </div>
+
+    <div class="b" data-step="2" data-step-fx="none">
+      <h2 class="big"><span class="mask"><span class="line" style="--d:.45s">Tăng <span class="ht-gold">lợi nhuận.</span></span></span></h2>
+      <p class="proof"><i></i>Khách nhắn 11 giờ đêm vẫn được trả lời và chốt đơn.</p>
+    </div>
+
+    <div class="b" data-step="3" data-step-fx="none">
+      <h2 class="big"><span class="mask"><span class="line" style="--d:.6s">Tăng <span class="ht-gold">sức cạnh tranh.</span></span></span></h2>
+      <p class="proof"><i></i>Soát hợp đồng, lên kế hoạch ra mắt, dù công ty chỉ vài người.</p>
+    </div>
+  </section>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/s6.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+</body>
+</html>

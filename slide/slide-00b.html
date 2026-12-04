@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide 00b · Lúc khó là lúc nhìn lại mình. Tinh gọn để đi xa.</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.scrim{background:
+  linear-gradient(90deg,rgba(var(--bg-rgb),.62) 0%,rgba(var(--bg-rgb),.5) 44%,rgba(var(--bg-rgb),.26) 72%,rgba(var(--bg-rgb),.12) 100%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.56) 0%,rgba(var(--bg-rgb),.2) 26%,rgba(var(--bg-rgb),.06) 58%,rgba(var(--bg-rgb),.46) 100%)}
+
+.copy{top:132px;width:1560px}
+.copy .ht-kicker{margin-bottom:12px}
+.copy h1{font-size:80px}
+
+.spear{position:absolute;left:var(--margin);right:var(--margin);top:478px;z-index:2;list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.spear::before{content:"";position:absolute;left:9px;right:0;top:8px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent-hi) 0%,rgba(var(--accent-rgb),.8) 70%,rgba(var(--accent-rgb),0) 100%);
+  box-shadow:0 0 14px rgba(var(--accent-rgb),.55);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.5s var(--ease-out)}
+.spear li{position:relative;padding-top:48px}
+.spear i{position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--accent-hi);
+  box-shadow:0 0 0 6px rgba(var(--accent-rgb),.22),0 0 22px rgba(var(--accent-rgb),.9);transform:scale(0);transition:transform .6s var(--ease-pop)}
+.spear span{display:block;font-size:36px;line-height:1.25;font-weight:700;color:var(--ink-strong);opacity:0;transform:translateY(14px);
+  text-shadow:0 2px 16px rgba(var(--bg-rgb),.9),0 0 5px rgba(var(--bg-rgb),.75);
+  transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.spear.step-on::before{transform:scaleX(1)}
+.spear.step-on i{transform:none}
+.spear.step-on span{opacity:1;transform:none}
+.spear.step-on li:nth-child(1) i,.spear.step-on li:nth-child(1) span{transition-delay:.1s}
+.spear.step-on li:nth-child(2) i,.spear.step-on li:nth-child(2) span{transition-delay:.4s}
+.spear.step-on li:nth-child(3) i,.spear.step-on li:nth-child(3) span{transition-delay:.7s}
+.spear.step-on li:nth-child(4) i,.spear.step-on li:nth-child(4) span{transition-delay:1s}
+.spear:not(.step-on)::before,.spear:not(.step-on) i,.spear:not(.step-on) span{transition-duration:.25s}   .sol{position:absolute;left:var(--margin);bottom:92px;z-index:3;padding:28px 46px 36px 44px;border-radius:calc(28px * var(--round));
+  background:rgba(var(--surface-hi-rgb),.66);border:2px solid rgba(var(--accent-rgb),.6);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 30px 80px rgba(var(--bg-rgb),.6),0 0 70px rgba(var(--accent-rgb),.18),inset 0 1px 0 rgba(var(--fg-rgb),.14)}
+.sol small{display:block;font-size:30px;font-weight:700;letter-spacing:.02em;color:var(--accent-text)}
+.sol p{margin-top:10px;font-size:52px;line-height:1.26;font-weight:500;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.sol p b{font-weight:800;color:var(--ink-strong)}
+.sol p b.ht-gold{color:transparent}
+@media (prefers-reduced-motion:reduce){.spear::before,.spear i,.spear span{transition:none}}
+</style>
+</head>
+<body data-room="hall" data-transition="fade" data-image="assets/s2.webp,assets/s1.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move">
+      <div class="bg-kb" style="--kb-origin:52% 81%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Mở đầu</b></span><span>7h40 – 8h00</span></header>
+
+  <section class="copy">
+    <p class="ht-kicker anim" style="--d:.2s">Củng cố để giữ doanh nghiệp và giữ người</p>
+    <h1>
+      <span class="mask"><span class="line" style="--d:.35s">Lúc khó là lúc nhìn lại mình.</span></span>
+      <span class="mask"><span class="line hl" style="--d:.5s">Tinh gọn để đi xa.</span></span>
+    </h1>
+  </section>
+
+  <ol class="spear" data-step="1" data-step-fx="none">
+    <li><i data-qa-deco></i><span>Tinh gọn vận hành</span></li>
+    <li><i data-qa-deco></i><span>Tiết kiệm chi phí</span></li>
+    <li><i data-qa-deco></i><span>Kiện toàn bộ máy</span></li>
+    <li><i data-qa-deco></i><span>Tăng sức cạnh tranh</span></li>
+  </ol>
+
+  <article class="sol" data-step="2">
+    <small>Một lời giải thiết thực</small>
+    <p><b>AI agents:</b> đội ngũ gọn hơn,<br><b class="ht-gold">sức làm việc lớn hơn.</b></p>
+  </article>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/s2.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+</body>
+</html>

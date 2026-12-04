@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <!-- NỀN TẠM vẽ bằng code: cảng lúc bình minh. Sẽ thay bằng ảnh AI (assets/s1.png) theo prompt trong brief.md -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050A1E"/>
+      <stop offset=".38" stop-color="#0B1740"/>
+      <stop offset=".6" stop-color="#1A2858"/>
+      <stop offset=".73" stop-color="#2E3566"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="1090" cy="774" r="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFEBB8" stop-opacity="1"/>
+      <stop offset=".07" stop-color="#FFD27A" stop-opacity=".95"/>
+      <stop offset=".2" stop-color="#F5A623" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#E8703E" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#E8703E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22305F"/>
+      <stop offset=".35" stop-color="#101C45"/>
+      <stop offset="1" stop-color="#050A1E"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD27A" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#F5A623" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE3A0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFE3A0" stop-opacity=".2"/>
+    </linearGradient>
+
+    <!-- Cần trục bờ: chân ở y = 0, cần vươn về bên trái (phía tàu) -->
+    <g id="crane" fill="#070E26" stroke="#070E26" stroke-linecap="square">
+      <rect x="-70" y="-300" width="14" height="300"/>
+      <rect x="56" y="-300" width="14" height="300"/>
+      <rect x="-82" y="-12" width="164" height="12"/>
+      <rect x="-70" y="-152" width="140" height="9"/>
+      <path d="M-63 -148 L63 -14 M63 -148 L-63 -14" stroke-width="5" fill="none"/>
+      <path d="M-63 -298 L63 -156 M63 -298 L-63 -156" stroke-width="4" fill="none"/>
+      <rect x="-340" y="-320" width="486" height="18"/>
+      <path d="M-56 -320 L0 -436 L56 -320" stroke-width="9" fill="none"/>
+      <path d="M0 -436 L-330 -320 M0 -436 L-178 -320 M0 -436 L138 -320" stroke-width="4" fill="none"/>
+      <rect x="12" y="-354" width="84" height="34"/>
+      <rect x="-222" y="-302" width="36" height="24"/>
+      <path d="M-214 -278 V-204 M-194 -278 V-204" stroke-width="2.5" fill="none"/>
+      <rect x="-232" y="-204" width="56" height="8"/>
+    </g>
+
+    <!-- Một hàng container -->
+    <g id="row">
+      <rect x="0" y="0" width="46" height="21" fill="#0E1B40"/>
+      <rect x="48" y="0" width="46" height="21" fill="#3B2314"/>
+      <rect x="96" y="0" width="46" height="21" fill="#13244F"/>
+      <rect x="144" y="0" width="46" height="21" fill="#0B1634"/>
+      <rect x="192" y="0" width="46" height="21" fill="#4A2F12"/>
+      <rect x="240" y="0" width="46" height="21" fill="#10204A"/>
+      <rect x="288" y="0" width="46" height="21" fill="#0B1634"/>
+      <rect x="336" y="0" width="46" height="21" fill="#2E1D17"/>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="790" fill="url(#sun)"/>
+
+  <!-- Bờ xa và thành phố mờ -->
+  <path d="M0 782 L0 752 L120 748 L210 740 L330 744 L420 730 L470 730 L470 716 L500 716 L500 736 L620 742 L700 734 L760 738 L760 722 L784 722 L784 740 L900 746 L1040 742 L1180 748 L1320 744 L1480 750 L1640 744 L1790 748 L1920 742 L1920 782 Z" fill="#111D48" opacity=".92"/>
+  <rect y="690" width="1920" height="92" fill="url(#haze)"/>
+
+  <!-- Mặt nước -->
+  <rect y="780" width="1920" height="300" fill="url(#water)"/>
+  <path d="M1010 782 H1170 L1230 1080 H920 Z" fill="url(#glint)" opacity=".5"/>
+  <g stroke="#FFD27A" stroke-linecap="round" opacity=".5">
+    <path d="M1025 800 H1160" stroke-width="3"/>
+    <path d="M1000 826 H1185" stroke-width="2.5" opacity=".8"/>
+    <path d="M1045 856 H1140" stroke-width="3" opacity=".7"/>
+    <path d="M975 892 H1210" stroke-width="2" opacity=".55"/>
+    <path d="M1030 934 H1155" stroke-width="2.5" opacity=".45"/>
+    <path d="M965 984 H1225" stroke-width="2" opacity=".3"/>
+  </g>
+  <g stroke="#9DB4E8" stroke-linecap="round" opacity=".12" stroke-width="2">
+    <path d="M140 830 H420"/><path d="M520 868 H760"/><path d="M90 920 H300"/><path d="M640 950 H980"/><path d="M1560 842 H1840"/><path d="M1620 930 H1880"/>
+  </g>
+
+  <!-- Cầu cảng (phía phải, phần lớn nằm sau khung điện thoại của slide) -->
+  <path d="M1150 762 H1920 V800 H1150 Z" fill="#060B20"/>
+
+  <!-- Cần trục: quay cần về bên phải để khoảng trời bên trái trống cho chữ -->
+  <use xlink:href="#crane" href="#crane" transform="translate(1196,764) scale(-.62,.62)"/>
+  <use xlink:href="#crane" href="#crane" transform="translate(1440,764) scale(-.62,.62)" opacity=".92"/>
+  <use xlink:href="#crane" href="#crane" transform="translate(1690,764) scale(-.56,.56)" opacity=".86"/>
+
+  <!-- Tàu container neo trước cầu cảng, nằm ở khoảng trống giữa hàng thẻ và điện thoại -->
+  <g transform="translate(431,309) scale(.6)">
+    <use xlink:href="#row" href="#row" transform="translate(884,662)"/>
+    <use xlink:href="#row" href="#row" transform="translate(836,685)"/>
+    <use xlink:href="#row" href="#row" transform="translate(836,708)"/>
+    <rect x="1222" y="640" width="52" height="92" fill="#070E26"/>
+    <rect x="1232" y="622" width="32" height="20" fill="#070E26"/>
+    <path d="M790 731 H1300 L1282 782 H826 Z" fill="#060B20"/>
+    <path d="M790 731 H1300" stroke="#F5A623" stroke-opacity=".4" stroke-width="3"/>
+  </g>
+</svg>

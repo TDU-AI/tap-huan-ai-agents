@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc nhìn lãnh đạo 4 · Bị đem huấn luyện hay không là ở gói anh chị mua</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.copy h1{font-size:76px}
+
+.plan{position:absolute;left:var(--margin);z-index:2;display:flex;align-items:center;gap:44px;width:1500px}
+.p1{top:410px}
+.p2{top:596px}
+.sw{flex:none;position:relative;width:148px;height:80px;border-radius:40px;transition:background .5s ease .35s,box-shadow .5s ease .35s}
+.sw::after{content:"";position:absolute;top:8px;left:8px;width:64px;height:64px;border-radius:50%;background:rgb(var(--fg-rgb));box-shadow:0 4px 14px rgba(var(--bg-rgb),.5);
+  transition:transform .55s var(--ease-pop) .35s}
+.sw.on{background:rgba(var(--fg-rgb),.2)}
+.step-on .sw.on{background:rgb(var(--danger-rgb));box-shadow:0 0 30px rgba(var(--danger-rgb),.6)}
+.step-on .sw.on::after{transform:translateX(68px)}
+.sw.off{background:rgba(var(--fg-rgb),.2);box-shadow:inset 0 0 0 2px rgba(var(--fg-rgb),.4)}
+.plan h2{font-size:42px;font-weight:800;letter-spacing:-.015em;line-height:1.18;color:var(--ink-strong)}
+.plan p{margin-top:6px;font-size:34px;line-height:1.3;font-weight:500;color:var(--ink)}
+.plan p b{font-weight:800;color:var(--accent-text)}
+
+.ht-close{bottom:136px;font-size:40px;line-height:1.34}
+</style>
+</head>
+<body data-room="hall" data-sec="ld" data-image="assets/sL.webp,assets/s3.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move" data-parallax="-8,-5">
+      <div class="bg-kb" style="--kb-origin:54% 90%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Góc nhìn lãnh đạo</b></span><span>10h15 – 10h35</span></header>
+
+  <section class="copy">
+    <p class="ht-kicker anim" style="--d:.2s">3 · Dữ liệu có an toàn không?</p>
+    <h1>
+      <span class="mask"><span class="line" style="--d:.35s">Bị đem huấn luyện hay không</span></span>
+      <span class="mask"><span class="line hl" style="--d:.5s">là ở gói anh chị mua.</span></span>
+    </h1>
+  </section>
+
+  <article class="plan p1" data-step="1">
+    <i class="sw on" data-qa-deco aria-hidden="true"></i>
+    <div><h2>Gói cá nhân, kể cả trả tiền</h2><p>Dữ liệu có thể bị dùng để cải thiện AI. <b>Phải tự tắt.</b></p></div>
+  </article>
+
+  <article class="plan p2" data-step="2">
+    <i class="sw off" data-qa-deco aria-hidden="true"></i>
+    <div><h2>Gói công ty, API trả phí</h2><p>Mặc định <b>không dùng</b> để huấn luyện.</p></div>
+  </article>
+
+  <p class="ht-close" data-step="3">Trước khi mua, hỏi một câu:<br><b class="ht-gold">dữ liệu của tôi có bị dùng để huấn luyện không?</b></p>
+
+  <p class="ht-src anim" style="--d:1.4s" data-qa-meta>Nguồn: điều khoản Gemini API, chính sách dữ liệu của Anthropic và OpenAI, tra ngày&nbsp;02/12/2026</p>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/sL.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide 02 · Câu hỏi của người đã dùng ChatGPT</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.scrim{background:
+  linear-gradient(90deg,rgba(var(--bg-rgb),.62) 0%,rgba(var(--bg-rgb),.46) 46%,rgba(var(--bg-rgb),.12) 74%,rgba(var(--bg-rgb),0) 100%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.5) 0%,rgba(var(--bg-rgb),0) 22%,rgba(var(--bg-rgb),0) 80%,rgba(var(--bg-rgb),.55) 100%)}
+
+.q{position:absolute;left:var(--margin);top:122px;width:1560px;z-index:2}
+.q-mark{display:block;height:158px;font-family:var(--font-display);font-style:italic;font-weight:800;font-size:300px;line-height:1;color:var(--accent);
+  text-shadow:0 10px 40px rgba(var(--accent-rgb),.35)}
+.q h1{font-family:var(--font-display);font-style:italic;font-weight:700;font-size:94px;line-height:1.22;letter-spacing:-.005em;text-wrap:balance}
+.l-key{background:linear-gradient(rgba(var(--accent-rgb),.78),rgba(var(--accent-rgb),.78)) no-repeat 0 93% / 0% .2em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size var(--dur-3) var(--ease-out)}
+.l-key.step-on{background-size:100% .2em}
+.l-key:not(.step-on){transition-duration:.3s}
+.q-by{margin-top:38px;display:flex;align-items:center;gap:20px;font-size:30px;font-weight:600;color:var(--ink)}
+.q-by::before{content:"";width:64px;height:3px;border-radius:2px;background:var(--accent)}
+
+.q-ans{position:absolute;left:var(--margin);bottom:92px;z-index:2;font-size:40px;line-height:1.35;font-weight:500;color:var(--muted)}
+.q-ans b{font-weight:800;color:var(--ink-strong)}
+@media (prefers-reduced-motion:reduce){.l-key{transition:none}}
+</style>
+</head>
+<body data-room="hall" data-image="assets/s2.webp,assets/s1.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move" data-parallax="-10,-6">
+      <div class="bg-kb" style="--kb-origin:52% 81%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Mở đầu</b></span><span>7h40 – 8h00</span></header>
+
+  <section class="q">
+    <span class="q-mark anim" style="--d:.1s" aria-hidden="true" data-qa-deco>“</span>
+    <h1 data-fx="split" data-fx-opts='{"by":"words","reveal":"rise","delay":350}'>Cái này <span class="l-key" data-step="1" data-step-fx="none">khác gì</span><br>việc tôi gửi tài liệu cho ChatGPT<br>rồi chờ trả lời?</h1>
+    <p class="q-by anim" style="--d:2.2s">Câu hỏi của người đã dùng ChatGPT, Gemini</p>
+  </section>
+
+  <p class="q-ans" data-step="2">Câu hỏi rất đúng. <b>Cả buổi sáng nay để trả lời nó.</b></p>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/s2.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+<script src="deck/fx/fx-core.js"></script>
+<script src="deck/fx/text.js"></script>
+</body>
+</html>

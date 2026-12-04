@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc nhìn lãnh đạo 1 · Tốn bao nhiêu?</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.copy h1{font-size:60px}
+.amount{display:flex;align-items:flex-end;gap:30px;margin-top:26px}
+.amount b{font-size:164px;font-weight:800;line-height:.9;letter-spacing:-.04em;font-variant-numeric:lining-nums;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .04em .06em 0;margin:-.08em 0 -.06em;filter:var(--title-shadow)}
+.amount span{padding-bottom:14px;font-size:46px;font-weight:700;line-height:1.16;color:var(--ink-strong)}
+
+.more{position:absolute;left:var(--margin);z-index:2;width:900px;font-size:36px;line-height:1.34;font-weight:500;color:var(--ink)}
+.more b{font-weight:800;color:var(--accent-text)}
+.m1{top:600px}
+.m2{top:736px}
+
+.bill{position:absolute;right:var(--margin);top:214px;width:716px;z-index:2;padding:34px 38px 30px;border-radius:calc(28px * var(--round));
+  background:rgba(var(--surface-hi-rgb),.72);border:2px solid rgba(var(--accent-rgb),.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 30px 80px rgba(var(--bg-rgb),.6),0 0 70px rgba(var(--accent-rgb),.14),inset 0 1px 0 rgba(var(--fg-rgb),.14)}
+.bill h2{font-size:32px;font-weight:700;letter-spacing:.01em;color:var(--accent-text);margin-bottom:10px}
+.bill dl{display:grid;grid-template-columns:1fr auto;column-gap:24px}
+.bill dt,.bill dd{padding:17px 0 16px;font-size:32px;line-height:1.25;border-top:1px solid rgba(var(--fg-rgb),.2)}
+.bill dt{color:var(--ink);white-space:nowrap}
+.bill dd{text-align:right;font-weight:700;color:var(--ink-strong);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bill .sum{border-top:2px solid rgba(var(--accent-rgb),.7);padding-top:20px;font-size:36px;font-weight:800;color:var(--accent-text)}
+.bill small{display:block;margin-top:8px;font-size:28px;font-weight:600;color:rgba(var(--fg-rgb),.88)}
+</style>
+</head>
+<body data-room="hall" data-sec="ld" data-image="assets/sL.webp,assets/s3.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move" data-parallax="-8,-5">
+      <div class="bg-kb" style="--kb-origin:54% 90%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Góc nhìn lãnh đạo</b></span><span>10h15 – 10h35</span></header>
+
+  <section class="copy">
+    <p class="ht-kicker anim" style="--d:.2s">1 · Tốn bao nhiêu?</p>
+    <h1><span class="mask"><span class="line" style="--d:.35s">Chạy đủ năm nhân viên AI:</span></span></h1>
+    <p class="amount anim" style="--d:.7s"><b>0,7–0,9</b><span>triệu đồng<br>mỗi tháng</span></p>
+  </section>
+
+  <aside class="bill" data-step="1">
+    <h2>Tiền công cụ mỗi tháng</h2>
+    <dl>
+      <dt>Claude Pro</dt><dd>523.000 đ</dd>
+      <dt>Máy chủ n8n</dt><dd>130.000–250.000 đ</dd>
+      <dt>Gemini trả phí</dt><dd>52.000–131.000 đ</dd>
+      <dt>Zalo Bot</dt><dd>0 đ (gói miễn phí)</dd>
+      <dt class="sum">Tổng</dt><dd class="sum">705.000–904.000 đ</dd>
+    </dl>
+    <small data-qa-meta>Chưa gồm công dựng lần đầu</small>
+  </aside>
+
+  <p class="more m1" data-step="2">Bản cho công&nbsp;ty, không dùng dữ&nbsp;liệu để huấn luyện: <b>khoảng 2 triệu.</b></p>
+  <p class="more m2" data-step="3"><b>Không cần phòng IT.</b> Chỉ cần hỗ trợ lúc&nbsp;cài&nbsp;đặt.</p>
+
+  <p class="ht-src anim" style="--d:1.4s" data-qa-meta>Ước tính cho doanh nghiệp mẫu · giá niêm yết tra ngày 02/12/2026, chưa VAT · tỷ giá 26.170&nbsp;đ/USD</p>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/sL.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+</body>
+</html>

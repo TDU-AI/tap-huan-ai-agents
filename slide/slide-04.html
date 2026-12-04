@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide 04 · Cùng một bộ não. Khác ở cách giao việc.</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.stage{--sx:1061px;--sy:811px}
+.scrim{background:
+  linear-gradient(90deg,rgba(var(--bg-rgb),.5) 0%,rgba(var(--bg-rgb),.3) 40%,rgba(var(--bg-rgb),.06) 62%,rgba(var(--bg-rgb),.2) 100%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.5) 0%,rgba(var(--bg-rgb),.08) 30%,rgba(var(--bg-rgb),0) 70%,rgba(var(--bg-rgb),.5) 100%)}
+
+.copy{top:140px;width:1040px}
+.copy h1{font-size:84px}
+
+.core{position:absolute;left:var(--sx);top:var(--sy);width:0;height:0;z-index:2}
+.core i{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%)}
+.core .c-glow{width:300px;height:300px;background:radial-gradient(closest-side,rgba(var(--accent-hi-rgb),.55),rgba(var(--accent-rgb),.16) 55%,rgba(var(--accent-rgb),0));mix-blend-mode:screen}
+.core .c-ring{width:96px;height:96px;border:2px solid rgba(var(--accent-hi-rgb),.85)}
+.core .c-ring2{width:96px;height:96px;border:2px solid rgba(var(--accent-hi-rgb),.6)}
+.core.step-on .c-ring2{animation:ringOut 3.2s ease-out .4s infinite}
+@keyframes ringOut{from{width:96px;height:96px;opacity:.75}to{width:330px;height:330px;opacity:0}}
+.core-label{position:absolute;left:var(--sx);top:calc(var(--sy) + 74px);z-index:3;text-align:center;white-space:nowrap}
+.core-label>div{display:inline-block;margin-left:-100%;padding:13px 30px 15px;border-radius:calc(22px * var(--round));
+  background:rgba(var(--bg-rgb),.72);border:1px solid rgba(var(--accent-rgb),.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.core-label b{display:block;font-size:34px;font-weight:800;color:var(--accent-text);letter-spacing:.01em}
+.core-label span{display:block;margin-top:2px;font-size:30px;font-weight:500;color:var(--muted)}
+
+.rays{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.rays path{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease-out)}
+.rays path.step-on{stroke-dashoffset:0}
+.rays .r1{stroke:rgba(var(--muted-rgb),.7)}
+.rays .r2{stroke:var(--accent-hi);filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.8))}
+
+.way{position:absolute;z-index:2;padding:30px 38px 34px;border-radius:calc(28px * var(--round));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.w-tag{font-size:30px;font-weight:700;letter-spacing:.03em}
+.way h2{margin-top:4px;font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.w1{left:var(--margin);top:440px;width:600px;background:rgba(var(--surface-rgb),.66);border:1px solid rgba(var(--fg-rgb),.22);box-shadow:0 24px 60px rgba(var(--bg-rgb),.5)}
+.w1 .w-tag{color:rgba(var(--muted-rgb),.72)}
+.w1 h2{color:var(--ink)}
+.w1 ol{list-style:none;margin-top:18px;counter-reset:b}
+.w1 li{position:relative;padding:9px 0 9px 58px;font-size:32px;line-height:1.3;color:var(--muted);counter-increment:b}
+.w1 li::before{content:counter(b);position:absolute;left:0;top:9px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-size:24px;font-weight:700;color:var(--ink);border:2px solid rgba(var(--fg-rgb),.4)}
+.w2{right:var(--margin);top:128px;width:630px;background:rgba(var(--surface-hi-rgb),.7);border:2px solid rgba(var(--accent-rgb),.6);
+  box-shadow:0 30px 80px rgba(var(--bg-rgb),.6),0 0 70px rgba(var(--accent-rgb),.16),inset 0 1px 0 rgba(var(--fg-rgb),.14)}
+.w2 .w-tag{color:var(--accent-text)}
+.w2 h2{color:var(--ink-strong)}
+.w2 ul{list-style:none;margin-top:16px}
+.w2 li{padding:16px 0 15px;border-top:1px solid rgba(var(--accent-rgb),.3)}
+.w2 li b{display:block;font-size:36px;font-weight:800;color:var(--accent-text);line-height:1.25}
+.w2 li span{display:block;font-size:30px;line-height:1.35;color:var(--ink)}
+
+.ht-close{bottom:74px;font-size:40px;line-height:1.34}
+</style>
+</head>
+<body data-room="hall" data-image="assets/s4.webp,assets/s1.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move">
+      <div class="bg-kb" style="--kb-origin:55.1% 74.4%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Mở đầu</b></span><span>7h40 – 8h00</span></header>
+
+  <svg class="rays" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="r1" pathLength="1" d="M1040 800 C 960 760, 860 690, 724 660" data-step="2" data-step-fx="none"/>
+    <path class="r2" pathLength="1" d="M1082 792 C 1200 730, 1330 680, 1440 618" data-step="3" data-step-fx="none"/>
+  </svg>
+
+  <section class="copy">
+    <h1>
+      <span class="mask"><span class="line" style="--d:.3s">Cùng một bộ não.</span></span>
+      <span class="mask"><span class="line hl" style="--d:.5s">Khác ở cách giao việc.</span></span>
+    </h1>
+  </section>
+
+  <div class="core" data-step="1" data-step-fx="fade"><i class="c-glow" data-qa-deco></i><i class="c-ring"></i><i class="c-ring2"></i></div>
+  <div class="core-label" data-step="1" data-step-fx="fade"><div><b>Bộ não AI</b><span>Gemini · GPT · Claude</span></div></div>
+
+  <article class="way w1" data-step="2">
+    <p class="w-tag">Cách 1</p>
+    <h2>Hỏi và đáp</h2>
+    <ol>
+      <li>Anh chị hỏi</li>
+      <li>AI trả lời</li>
+      <li>Anh chị làm tiếp</li>
+    </ol>
+  </article>
+
+  <article class="way w2" data-step="3">
+    <p class="w-tag">Cách 2</p>
+    <h2>Giao việc</h2>
+    <ul>
+      <li><b>Tay chân</b><span>Zalo, sổ sách, Excel</span></li>
+      <li data-step="4"><b>Hồ sơ công ty</b><span>bảng giá, chính sách</span></li>
+      <li data-step="5"><b>Lịch làm việc</b><span>đúng giờ, hoặc khi khách nhắn</span></li>
+    </ul>
+  </article>
+
+  <p class="ht-close" data-step="6">Câu hỏi thì hỏi chatbot.<br><b class="ht-gold">Công việc thì giao nhân viên AI.</b></p>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/s4.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+</body>
+</html>

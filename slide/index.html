@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nhân viên AI agents · tập huấn 04/12/2026</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<style>
+:root{
+  --bg:rgb(var(--bg-rgb)); --muted:rgba(var(--muted-rgb),var(--muted-alpha,.74));
+  --accent:rgb(var(--accent-rgb)); --accent-hi:rgb(var(--accent-hi-rgb));
+  --glass:rgba(var(--surface-rgb),.74); --line:rgba(var(--fg-rgb),.2);
+  --blackout:#000;   }
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;font-family:var(--font-body)}
+.deck{position:fixed;inset:0}
+.deck iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);opacity:0}
+.deck iframe.show{opacity:1}
+
+.hud{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .4s ease}
+.hud.on,.hud:focus-within,.hud:hover{opacity:1}
+.hud button{width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink);cursor:pointer}
+.hud button:hover{background:rgba(var(--fg-rgb),.1)}
+.hud button:focus-visible{outline:2px solid var(--accent-hi);outline-offset:1px}
+.hud svg{width:18px;height:18px}
+.hud .pos{min-width:54px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.hud .sep{width:1px;height:20px;margin:0 3px;background:var(--line)}
+.hud .steps{display:flex;align-items:center;gap:5px;padding:0 6px 0 2px;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.hud .steps[hidden]{display:none}
+.hud .steps i{width:6px;height:6px;border-radius:50%;background:rgba(var(--fg-rgb),.24);transition:background .3s ease,transform .3s ease}
+.hud .steps i.on{background:var(--accent-hi)}
+.hud .steps i.now{transform:scale(1.35)}
+.bar{position:fixed;left:0;bottom:0;z-index:5;height:3px;width:0;background:linear-gradient(90deg,var(--accent-hi),var(--accent));transition:width .6s ease}
+.hint{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:5;max-width:calc(100% - 32px);transform:translateX(-50%);
+  padding:9px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center;transition:opacity .8s ease}
+.hint b{color:var(--ink);font-weight:700}
+.hint.gone{opacity:0;pointer-events:none}
+.hint .phone{display:none}
+@media (orientation:portrait) and (max-width:760px){ .hint .desk{display:none} .hint .phone{display:inline} }
+@media (hover:none),(max-width:760px){ .hud .desk-only{display:none} }
+
+.black{position:fixed;inset:0;z-index:50;background:var(--blackout);opacity:0;pointer-events:none;transition:opacity .35s ease;cursor:none}
+.black.on{opacity:1;pointer-events:auto}
+.black:focus{outline:none}
+
+.ov,.help{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+.ov.on,.help.on{opacity:1;visibility:visible;transition:opacity .28s ease}
+.ov{z-index:20;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,4vh,44px) clamp(16px,4vw,64px) 16px;
+  background:rgba(var(--bg-rgb),.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ov-head{align-self:center;width:100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:clamp(12px,2.6vh,26px)}
+.ov-head h2{margin:0;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.ov-head h2 span{color:var(--muted);font-weight:500}
+.ov-head p{margin:0;font-size:14px;color:var(--muted)}
+.ov-head .touch{display:none}
+@media (hover:none){ .ov-head .keys{display:none} .ov-head .touch{display:inline} }
+.ov-head kbd,.help kbd{display:inline-block;min-width:1.9em;padding:2px 7px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;
+  background:rgba(var(--fg-rgb),.06);color:var(--ink);font:600 12.5px/1.45 var(--font-body);text-align:center}
+.ov-grid{list-style:none;margin:0;padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:clamp(12px,1.5vw,22px);
+  overflow:auto;align-content:start;justify-content:center;flex:0 1 auto;min-height:0}
+.ov-card{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:calc(14px * var(--round,1));overflow:hidden;cursor:pointer;
+  color:var(--ink);text-align:left;font:inherit;
+  background:radial-gradient(120% 90% at 72% 18%,rgba(var(--accent-rgb),.24),transparent 62%),rgba(var(--surface-hi-rgb),.92);
+  box-shadow:0 0 0 1px var(--line),0 12px 30px rgba(var(--bg-rgb),.5);transition:transform .25s var(--ease-out,ease),box-shadow .25s ease}
+.ov-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ov-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--bg-rgb),0) 30%,rgba(var(--bg-rgb),.9) 100%)}
+.ov-num{position:absolute;left:12px;top:10px;z-index:1;min-width:30px;padding:3px 9px;border-radius:999px;text-align:center;
+  background:rgba(var(--bg-rgb),.72);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.ov-title{position:absolute;left:16px;right:16px;bottom:30px;z-index:1;padding-top:.16em;font-size:clamp(15px,1.12vw,18px);font-weight:700;line-height:1.36;
+  text-shadow:0 1px 10px rgba(var(--bg-rgb),.85);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ov-meta{position:absolute;left:16px;right:16px;bottom:9px;z-index:1;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-card:hover,.ov-card:focus-visible{outline:none;transform:translateY(-3px);box-shadow:0 0 0 2px var(--accent-hi),0 18px 40px rgba(var(--bg-rgb),.6)}
+.ov-card[aria-current="true"]{box-shadow:0 0 0 3px var(--accent),0 18px 40px rgba(var(--bg-rgb),.6)}
+.ov-card[aria-current="true"] .ov-num{background:var(--accent);color:var(--on-accent)}
+
+.help{z-index:30;display:grid;place-items:center;padding:16px;background:rgba(var(--bg-rgb),.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.help-card{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:26px clamp(18px,3vw,34px) 22px;
+  border-radius:calc(20px * var(--round,1));background:rgba(var(--surface-hi-rgb),.97);box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(var(--bg-rgb),.6)}
+.help-card:focus{outline:none}
+.help h2{margin:0 0 4px;font-size:24px;font-weight:700;line-height:1.3}
+.help .lead{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.help table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.help th{width:42%;padding:8px 14px 8px 0;text-align:left;font-weight:500;vertical-align:top}
+.help td{padding:8px 0;color:var(--muted);vertical-align:top;border-top:1px solid rgba(var(--fg-rgb),.08)}
+.help th{border-top:1px solid rgba(var(--fg-rgb),.08)}
+.help tr:first-child th,.help tr:first-child td{border-top:0}
+.help .tip{margin:16px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.help .tip b{color:var(--ink)}
+.help .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.help .x:hover{background:rgba(var(--fg-rgb),.1)}
+.help .x:focus-visible{outline:2px solid var(--accent-hi)}
+.help .x svg{width:18px;height:18px}
+
+.note{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));z-index:40;max-width:calc(100% - 32px);transform:translate(-50%,-8px);
+  padding:10px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:14px;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.note.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  .hud .steps i,.black,.ov,.help,.ov.on,.help.on,.ov-card,.note,.bar{transition:none}
+  .ov-card:hover,.ov-card:focus-visible{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+
+<div class="hud" id="hud">
+  <button id="prev" type="button" aria-label="Lùi (nhịp hoặc slide trước)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="pos" id="pos">1 / 1</span>
+  <button id="next" type="button" aria-label="Tiếp (nhịp hoặc slide sau)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <i class="sep" aria-hidden="true"></i>
+  <button id="ovBtn" type="button" aria-label="Tổng quan các slide (O)" title="Tổng quan (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+  <button id="presBtn" class="desk-only" type="button" aria-label="Cửa sổ người trình bày (P)" title="Người trình bày (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8.5h6M7 11.5h4"/></svg></button>
+  <button id="helpBtn" type="button" aria-label="Các phím tắt (H)" title="Phím tắt (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8h.01"/></svg></button>
+  <button id="fs" type="button" aria-label="Toàn màn hình (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div class="bar" id="bar"></div>
+<div class="hint" id="hint">
+  <span class="desk">Bấm <b>→</b> hoặc nhấn vào slide để chuyển · <b>F</b> toàn màn hình · <b>H</b> xem các phím</span>
+  <span class="phone">Xoay ngang điện thoại để xem rõ hơn · <b>vuốt</b> hoặc chạm để chuyển slide</span>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="ov-head">
+    <h2 id="ovTitle">Tổng quan <span id="ovCount"></span></h2>
+    <p><span class="keys">Bấm vào slide để chuyển tới · <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> chọn, <kbd>Enter</kbd> mở · <kbd>O</kbd> hoặc <kbd>Esc</kbd> đóng</span><span class="touch">Chạm vào slide để chuyển tới · chạm ra ngoài để đóng</span></p>
+  </div>
+  <ul class="ov-grid" id="ovGrid"></ul>
+</div>
+
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="help-card" id="helpCard" tabindex="-1">
+    <button class="x" id="helpX" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="helpTitle">Phím tắt khi trình chiếu</h2>
+    <p class="lead">Bút trình chiếu (clicker) dùng được như phím mũi tên. Bấm <kbd>H</kbd> lần nữa để đóng bảng này.</p>
+    <table>
+      <tr><th><kbd>→</kbd> <kbd>Space</kbd> <kbd>Enter</kbd> <kbd>Page Down</kbd> · bấm chuột</th><td>Ý tiếp theo (slide có nhịp bấm); hết ý thì sang slide sau</td></tr>
+      <tr><th><kbd>←</kbd> <kbd>Backspace</kbd> <kbd>Page Up</kbd></th><td>Lùi một ý; hết ý thì về slide trước (slide đó hiện sẵn đủ ý)</td></tr>
+      <tr><th><kbd>Shift</kbd> + <kbd>→</kbd> / <kbd>←</kbd></th><td>Bỏ qua các ý còn lại, đổi slide ngay</td></tr>
+      <tr><th><kbd>Home</kbd> / <kbd>End</kbd></th><td>Về slide đầu / tới slide cuối</td></tr>
+      <tr><th><kbd>B</kbd> hoặc <kbd>.</kbd></th><td>Màn đen — khán giả nhìn về người nói; bấm lại (hoặc phím mũi tên) để hiện slide</td></tr>
+      <tr><th><kbd>O</kbd></th><td>Tổng quan: xem mọi slide, bấm để nhảy tới</td></tr>
+      <tr><th><kbd>P</kbd></th><td>Cửa sổ người trình bày: ghi chú, nhịp, slide kế tiếp, đồng hồ</td></tr>
+      <tr><th><kbd>F</kbd></th><td>Bật/tắt toàn màn hình (<kbd>Esc</kbd> để thoát)</td></tr>
+      <tr><th><kbd>R</kbd></th><td>Chạy lại hiệu ứng của slide đang chiếu</td></tr>
+      <tr><th><kbd>H</kbd> hoặc <kbd>?</kbd></th><td>Bật/tắt bảng phím tắt này</td></tr>
+    </table>
+    <p class="tip"><b>Mẹo sân khấu:</b> mở bài → <kbd>F</kbd> → bấm vào slide một lần để trình duyệt nhận phím.
+      Hai màn hình: bấm <kbd>P</kbd>, kéo cửa sổ người trình bày sang màn hình laptop, cửa sổ chính để trên máy chiếu.</p>
+  </div>
+</div>
+
+<div class="black" id="black" tabindex="-1" aria-hidden="true"></div>
+<div class="note" id="note" role="status" aria-live="polite"></div>
+
+<script>
+// Danh sách slide theo thứ tự trình chiếu (new_deck.py điền sẵn; thêm/bớt tại đây)
+const SLIDES = ['slide-00a.html', 'slide-00b.html', 'slide-01.html', 'slide-01b.html', 'slide-02.html', 'slide-03.html', 'slide-04.html', 'slide-05.html', 'slide-06.html', 'slide-07.html', 'slide-08.html',
+  /* demo đợt 1 (8h00–9h15): trợ lý cá nhân; bán hàng và chăm sóc khách hàng; đại biểu nhắn Zalo. Slide D* sinh từ demo-data.json */
+  'slide-D1a.html', 'slide-D1b.html', 'slide-D1c.html', 'slide-D2a.html', 'slide-D2b.html', 'slide-D2c.html', 'slide-ZL.html',
+  'slide-GL.html',
+  /* demo đợt 2 (9h30–10h15): marketing, kế toán, pháp chế */
+  'slide-D3a.html', 'slide-D3b.html', 'slide-D3c.html', 'slide-D4a.html', 'slide-D4b.html', 'slide-D4c.html', 'slide-D5a.html', 'slide-D5b.html', 'slide-D5c.html',
+  'slide-L0.html', 'slide-L1.html', 'slide-L2.html', 'slide-L3.html', 'slide-L4.html', 'slide-L5.html',
+  'slide-HD.html', 'slide-K1.html', 'slide-K2.html'];
+// Chuyển cảnh mặc định cho slide không ghi <body data-transition="…">: fade | cut | wipe | zoom | blur (references/motion/runner.md)
+const TRANSITION = 'fade';
+const deck = document.getElementById('deck'), hud = document.getElementById('hud'), hint = document.getElementById('hint');
+const pos = document.getElementById('pos'), bar = document.getElementById('bar');
+const WAIT = 1500;   // slide chưa báo "sẵn sàng" sau 1,5 giây → bộ trình chiếu tự đổi slide, không chờ nữa
+
+// Nạp sẵn mọi slide; slide nào chưa tới lượt thì ẩn hẳn (không tốn sức vẽ)
+const frames = SLIDES.map((src, i) => {
+  const f = document.createElement('iframe');
+  f.src = src + '#embed'; f.title = 'Slide ' + (i + 1); f.hidden = true;
+  f.setAttribute('allow', 'autoplay; fullscreen');
+  deck.appendChild(f);
+  return f;
+});
+// Trạng thái từng slide: đã sẵn sàng chưa · hiểu nhịp bấm không (deck.js v2) · tổng số nhịp · nhịp đang ở
+// + thông tin slide gửi lên cùng tin "sẵn sàng": tiêu đề, ghi chú người nói, kiểu chuyển cảnh, chuỗi ảnh nền
+const state = SLIDES.map(() => ({ ready: false, v2: false, steps: 0, step: 0, title: '', notes: '', transition: '', bg: [] }));
+let cur = -1, z = 1, hideTimer = 0, shownAt = 0, entryEnd = false, entryBg = false, queued = 0, qTimer = 0, dotsEl = null, goTok = 0;
+
+const post = (i, msg) => { try { frames[i].contentWindow.postMessage(msg, '*'); } catch (e) {} };
+// bgNow: chuyển cảnh không phải mờ dần → slide hiện nền ngay (chuyển cảnh của bộ trình chiếu đã là màn "ra mắt" của ảnh nền)
+function start(i, end, bgNow){ const m = { deck: 'play' }; if (end) m.end = true; if (bgNow) m.bgNow = true; post(i, m); }
+
+// Hiện "slide x / N", chỉ báo nhịp (khi slide có nhịp) và thanh tiến độ (tính cả nhịp)
+function paint(){
+  const s = state[cur], N = SLIDES.length;
+  pos.textContent = (cur + 1) + ' / ' + N;
+  bar.style.width = ((cur + (s.steps ? (s.step + 1) / (s.steps + 1) : 1)) / N * 100) + '%';
+  presSync();
+  if (!s.steps && !dotsEl) return;
+  if (!dotsEl) {
+    dotsEl = document.createElement('span'); dotsEl.className = 'steps'; dotsEl.id = 'steps';
+    hud.insertBefore(dotsEl, document.getElementById('next'));
+  }
+  dotsEl.hidden = !s.steps;
+  if (!s.steps) return;
+  dotsEl.title = 'Nhịp ' + s.step + ' / ' + s.steps;
+  dotsEl.setAttribute('aria-label', dotsEl.title);
+  if (s.steps > 8) { dotsEl.textContent = s.step + '/' + s.steps; return; }
+  dotsEl.innerHTML = Array.from({ length: s.steps }, (_, k) =>
+    '<i class="' + (k < s.step ? 'on' : '') + (k === s.step - 1 ? ' now' : '') + '"></i>').join('');
+}
+
+// ---------- Chuyển cảnh ----------
+// Kiểu ghi ở <body data-transition="…"> của slide: fade · cut · wipe (wipe-left, wipe-up, wipe-down) · zoom · blur;
+// thêm số ms nếu muốn (vd "wipe 650"), tối đa 900. Đi tới: dùng kiểu của slide sắp hiện; đi lùi: kiểu của slide đang rời, chạy ngược chiều.
+// Người xem bật "giảm chuyển động" → mọi kiểu thành mờ dần ngắn (cut giữ nguyên).
+const KINDS = { fade: 900, cut: 0, wipe: 800, zoom: 750, blur: 800 };
+const FLIP = { left: 'right', right: 'left', up: 'down', down: 'up' };
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+const NAMES = { fade: 'mờ dần', cut: 'cắt', wipe: 'quét', zoom: 'phóng', blur: 'nhoè' };
+function parseKind(spec){
+  const m = /^\s*([a-z]+)(?:-(left|right|up|down))?(?:\s+(\d{1,4})\s*(?:ms)?)?\s*$/i.exec(spec || '');
+  if (!m || KINDS[m[1].toLowerCase()] == null) return null;
+  const name = m[1].toLowerCase();
+  return { name, dir: name === 'wipe' ? (m[2] || 'right').toLowerCase() : '', ms: m[3] ? Math.max(120, Math.min(900, +m[3])) : KINDS[name] };
+}
+function pickKind(from, to){
+  const back = from >= 0 && to < from;
+  let t = from < 0 ? { name: 'fade', dir: '', ms: 900 }                     // mở bài: mờ dần như cũ
+    : parseKind((back ? state[from] : state[to]).transition) || parseKind(TRANSITION) || { name: 'fade', dir: '', ms: 900 };
+  if (REDUCED.matches && t.name !== 'cut') t = { name: 'fade', dir: '', ms: Math.min(t.ms, 400) };
+  if (back && t.dir) t = Object.assign({}, t, { dir: FLIP[t.dir] });
+  return Object.assign({}, t, { back });
+}
+let fxAnims = [];
+const stopFx = () => { fxAnims.forEach(a => { try { a.cancel(); } catch (e) {} }); fxAnims = []; };
+function hideFrame(f){
+  if (!f || f.hidden) return;
+  f.getAnimations().forEach(a => a.cancel());
+  f.classList.remove('show'); f.hidden = true;
+  post(frames.indexOf(f), { deck: 'hide' });
+}
+// Chạy chuyển cảnh từ khung prev sang khung next (next đã nằm trên cùng). Hết giờ → ẩn hẳn prev.
+function transit(prev, next, t){
+  const d = t.ms, A = (el, kf, o) => { if (el) fxAnims.push(el.animate(kf, Object.assign({ duration: d }, o))); };
+  if (t.name === 'cut' || d <= 0) { hideFrame(prev); return; }
+  if (t.name === 'fade') A(next, [{ opacity: 0 }, { opacity: 1 }], { easing: 'ease' });
+  else if (t.name === 'wipe') {
+    // Mặt nạ mép mềm quét qua màn hình (chỉ dùng độ đặc của mặt nạ, không phải màu hiển thị)
+    const v = t.dir === 'up' || t.dir === 'down';
+    const g = 'linear-gradient(' + { right: 'to right', left: 'to left', down: 'to bottom', up: 'to top' }[t.dir] + ',#000 47%,transparent 53%)';
+    const size = v ? '100% 300%' : '300% 100%';
+    const at = p => (v ? '0% ' + p + '%' : p + '% 0%');
+    const [p0, p1] = t.dir === 'right' || t.dir === 'down' ? [79.5, 20.5] : [20.5, 79.5];
+    const k = p => ({ maskImage: g, webkitMaskImage: g, maskSize: size, webkitMaskSize: size, maskRepeat: 'no-repeat', webkitMaskRepeat: 'no-repeat',
+      maskPosition: at(p), webkitMaskPosition: at(p) });
+    A(next, [k(p0), k(p1)], { easing: 'cubic-bezier(.65,0,.35,1)' });
+  } else if (t.name === 'zoom') {
+    // Phóng nhẹ "xuyên qua": slide cũ phình ra phía sau, slide mới từ hơi nhỏ đến vừa (lùi thì ngược lại).
+    // Độ hiện của slide mới tách riêng (60% thời lượng) để còn thấy slide cũ chuyển động.
+    A(prev, [{ transform: 'scale(1)' }, { transform: 'scale(' + (t.back ? .97 : 1.06) + ')' }], { easing: 'cubic-bezier(.4,0,.2,1)' });
+    A(next, [{ transform: 'scale(' + (t.back ? 1.05 : .94) + ')' }, { transform: 'scale(1)' }], { easing: 'cubic-bezier(.16,1,.3,1)' });
+    A(next, [{ opacity: 0 }, { opacity: 1 }], { duration: d * .6, easing: 'cubic-bezier(.4,0,.6,1)' });
+  } else if (t.name === 'blur') {
+    // Nhoè mềm như lấy nét lại: slide cũ mất nét trước (65% đầu), slide mới hiện từ 25% và rõ dần → giữa chừng cả hai cùng nhoè
+    // (phóng 3% che mép nhoè)
+    A(prev, [{ filter: 'blur(0px)', transform: 'scale(1)' }, { filter: 'blur(12px)', transform: 'scale(1.03)' }],
+      { duration: d * .65, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    A(next, [{ opacity: 0, filter: 'blur(12px)', transform: 'scale(1.03)' }, { opacity: 1, filter: 'blur(0px)', transform: 'scale(1)' }],
+      { duration: d * .75, delay: d * .25, easing: 'cubic-bezier(0,0,.2,1)', fill: 'backwards' });
+  }
+  if (prev) { const tk = prev._ht = (prev._ht || 0) + 1; setTimeout(() => { if (prev._ht === tk && frames[cur] !== prev) hideFrame(prev); }, d + 50); }
+}
+
+// Đổi slide. end = vào theo chiều lùi → slide hiện sẵn mọi nhịp
+function go(n, end){
+  n = Math.max(0, Math.min(SLIDES.length - 1, n));
+  if (n === cur) return;
+  const from = cur, prev = frames[cur], next = frames[n], e = !!end, t = pickKind(from, n), bg = t.name !== 'fade', tok = ++goTok;
+  cur = n; entryEnd = e; entryBg = bg; shownAt = performance.now(); queued = 0; clearTimeout(qTimer);
+  state[n].step = e ? state[n].steps : 0;
+  stopFx();                                                    // bấm dồn: chuyển cảnh cũ tới đích ngay
+  frames.forEach(f => { if (f !== prev && f !== next) hideFrame(f); });
+  next.getAnimations().forEach(a => a.cancel()); next._ht = (next._ht || 0) + 1;   // huỷ lệnh "ẩn" còn treo của khung này
+  next.hidden = false; next.classList.add('show'); next.style.zIndex = ++z;
+  // Chạy slide ở khung hình sau — nhưng chỉ khi chưa đổi sang slide khác (bấm dồn 2 lần trong 1 khung hình: không "đánh thức" slide đã bị ẩn)
+  if (state[n].ready) requestAnimationFrame(() => { if (tok === goTok) start(n, e, bg); });
+  transit(prev, next, t);
+  paint();
+  try { history.replaceState(null, '', '#' + (n + 1)); } catch (err) {}
+  if (dark || ovOpen || helpOpen) return;                      // đang màn đen / mở bảng: giữ phím ở bộ trình chiếu
+  if (state[n].ready) next.focus();
+  else if (document.activeElement && document.activeElement.tagName === 'IFRAME') document.activeElement.blur();   // phím quay về bộ trình chiếu
+}
+
+// Tiến/lùi: chuyển cho slide xử lý theo nhịp (slide hết nhịp sẽ xin đổi slide).
+// skip = bỏ qua nhịp. Slide cũ (không hiểu nhịp) hoặc chưa sẵn sàng sau 1,5 giây → đổi slide luôn.
+function nav(dir, skip){
+  const s = state[cur];
+  if (skip) return go(cur + dir, dir < 0);
+  if (s.v2) return post(cur, { deck: 'key', dir });
+  const waited = performance.now() - shownAt;
+  if (s.ready || waited >= WAIT) return go(cur + dir, dir < 0);
+  queued = dir; clearTimeout(qTimer); qTimer = setTimeout(flush, WAIT - waited);   // chờ slide sẵn sàng
+}
+function flush(){ clearTimeout(qTimer); const d = queued; queued = 0; if (d) nav(d); }
+
+function toggleFs(){
+  const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (p && p.catch) p.catch(() => {});
+}
+function showHud(){ hud.classList.add('on'); clearTimeout(hideTimer); hideTimer = setTimeout(() => hud.classList.remove('on'), 2500); }
+const note = document.getElementById('note');
+let noteT = 0;
+function say(text, ms){ note.textContent = text; note.classList.add('on'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('on'), ms || 4000); }
+
+// Tiêu điểm: khi mở bảng / màn đen, phím phải tới bộ trình chiếu (không vào slide); đóng lại → trả về slide đang chiếu
+function pullFocus(el){
+  const a = document.activeElement;
+  if (a && a.tagName === 'IFRAME') a.blur();
+  if (el) el.focus({ preventScroll: true });
+}
+function refocus(){ if (!dark && !ovOpen && !helpOpen && state[cur] && state[cur].ready) frames[cur].focus(); }
+
+// ---------- Màn đen (B hoặc .) ----------
+const black = document.getElementById('black');
+let dark = false;
+function setBlack(on){
+  dark = on == null ? !dark : !!on;
+  black.classList.toggle('on', dark);
+  if (dark) { closeOverlays(); pullFocus(black); } else refocus();
+  presSync();
+}
+black.addEventListener('click', () => setBlack(false));
+
+// ---------- Tổng quan (O) ----------
+const ov = document.getElementById('ov'), ovGrid = document.getElementById('ovGrid');
+let ovOpen = false;
+// Đường dẫn ảnh nền của slide i (tính từ file slide) → đường dẫn đầy đủ dùng được ở bộ trình chiếu và cửa sổ người trình bày
+function bgOf(i){
+  return (state[i].bg || []).map(u => { try { return new URL(u, new URL(SLIDES[i], location.href)).href; } catch (e) { return ''; } }).filter(Boolean);
+}
+function thumb(i){
+  const list = bgOf(i); if (!list.length) return null;
+  const img = new Image(); let k = 0;
+  img.alt = ''; img.decoding = 'async';
+  img.onerror = () => { if (k < list.length) img.src = list[k++]; else img.remove(); };   // thử lần lượt như slide (ảnh của slide → ảnh tạm)
+  img.onerror();
+  return img;
+}
+const titleOf = i => state[i].title || 'Slide ' + (i + 1);
+function buildOverview(){
+  ovGrid.textContent = '';
+  document.getElementById('ovCount').textContent = '· ' + SLIDES.length + ' slide';
+  SLIDES.forEach((src, i) => {
+    const s = state[i], li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'ov-card'; b.dataset.i = i;
+    if (i === cur) b.setAttribute('aria-current', 'true');
+    const img = thumb(i); if (img) b.appendChild(img);
+    const tk = parseKind(s.transition);
+    const meta = [s.steps ? s.steps + ' nhịp' : '', tk && tk.name !== 'fade' ? 'chuyển cảnh: ' + NAMES[tk.name] : '', s.ready ? '' : 'chưa sẵn sàng'].filter(Boolean).join(' · ');
+    [['ov-num', String(i + 1)], ['ov-title', titleOf(i)], ['ov-meta', meta]].forEach(([c, txt]) => {
+      const sp = document.createElement('span'); sp.className = c; sp.textContent = txt; b.appendChild(sp);
+    });
+    b.setAttribute('aria-label', 'Slide ' + (i + 1) + ': ' + titleOf(i));
+    b.addEventListener('click', () => { toggleOverview(false); go(i); });
+    li.appendChild(b); ovGrid.appendChild(li);
+  });
+}
+// Số cột: thẻ to nhất (≤ 520px) mà cả lưới vẫn vừa một màn hình; bài quá dài thì thẻ ≥ 150px và cuộn
+function layoutOverview(){
+  const N = SLIDES.length, gap = parseFloat(getComputedStyle(ovGrid).columnGap) || 16;
+  const os = getComputedStyle(ov), head = ov.querySelector('.ov-head');
+  const W = ov.clientWidth - parseFloat(os.paddingLeft) - parseFloat(os.paddingRight) - 12;
+  const H = ov.clientHeight - parseFloat(os.paddingTop) - parseFloat(os.paddingBottom) - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom) - 12;
+  let best = 1;
+  for (let c = 1; c <= Math.min(N, 8); c++) {
+    const w = (W - gap * (c - 1)) / c, rows = Math.ceil(N / c);
+    if (c > 1 && w < 150) break;
+    best = c;
+    if (rows * w * 9 / 16 + gap * (rows - 1) <= H) break;
+  }
+  const w = Math.max(120, Math.min(520, Math.floor((W - gap * (best - 1)) / best)));
+  ovGrid.style.gridTemplateColumns = 'repeat(' + best + ',' + w + 'px)';
+  head.style.maxWidth = (best * w + gap * (best - 1) + 12) + 'px';      // tiêu đề thẳng mép với lưới
+}
+addEventListener('resize', () => { if (ovOpen) layoutOverview(); });
+function toggleOverview(on){
+  on = on == null ? !ovOpen : !!on;
+  if (on === ovOpen) return;
+  if (on) { setHelp(false); buildOverview(); layoutOverview(); }
+  ovOpen = on; ov.classList.toggle('on', on);
+  if (on) { const c = ovGrid.querySelector('[aria-current]') || ovGrid.querySelector('.ov-card'); pullFocus(c); if (c) c.scrollIntoView({ block: 'nearest' }); }
+  else refocus();
+}
+function ovKeys(e){
+  const cards = [...ovGrid.querySelectorAll('.ov-card')], i = cards.indexOf(document.activeElement);
+  const cols = Math.max(1, getComputedStyle(ovGrid).gridTemplateColumns.split(' ').length);
+  const mv = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols, Home: -1e9, End: 1e9 }[e.key];
+  if (mv != null) {
+    e.preventDefault();
+    const j = Math.max(0, Math.min(cards.length - 1, (i < 0 ? cur : i) + mv));
+    if (cards[j]) { cards[j].focus(); cards[j].scrollIntoView({ block: 'nearest' }); }
+  }
+}
+ov.addEventListener('click', e => { if (e.target === ov || e.target === ovGrid || e.target.tagName === 'LI') toggleOverview(false); });   // bấm vào nền (ngoài thẻ) → đóng
+
+// ---------- Trợ giúp (H hoặc ?) ----------
+const help = document.getElementById('help');
+let helpOpen = false;
+function setHelp(on){
+  on = on == null ? !helpOpen : !!on;
+  if (on === helpOpen) return;
+  if (on) toggleOverview(false);
+  helpOpen = on; help.classList.toggle('on', on);
+  if (on) pullFocus(document.getElementById('helpCard')); else refocus();
+}
+document.getElementById('helpX').addEventListener('click', () => setHelp(false));
+help.addEventListener('click', e => { if (e.target === help) setHelp(false); });
+function closeOverlays(){ toggleOverview(false); setHelp(false); }
+
+// ---------- Cửa sổ người trình bày (P) ----------
+// Mở cửa sổ mới, viết sẵn trang (không cần file riêng → chạy được cả khi mở index.html bằng file://).
+// Hai bên nói chuyện bằng postMessage: người trình bày gửi {deckP:'cmd', cmd:…} · bộ trình chiếu gửi {deckP:'state', …}.
+let pres = null;
+// Đồng hồ bấm giờ của bài nói (giữ ở bộ trình chiếu). Lưu vào sessionStorage của tab → lỡ tải lại trang (F5) giữa bài
+// đồng hồ vẫn chạy tiếp, không về 00:00. Trình duyệt chặn bộ nhớ (vd bản đăng Artifact) → bỏ qua, không lỗi.
+const CLOCK_KEY = 'deck-clock:' + location.pathname;
+const clock = { acc: 0, t0: 0, run: false };
+try { const c = JSON.parse(sessionStorage.getItem(CLOCK_KEY) || 'null'); if (c && c.t0) Object.assign(clock, { acc: +c.acc || 0, t0: +c.t0, run: !!c.run }); } catch (e) {}
+const saveClock = () => { try { sessionStorage.setItem(CLOCK_KEY, JSON.stringify(clock)); } catch (e) {} };
+function clockCmd(op){
+  const now = Date.now();
+  if (op === 'toggle') { if (clock.run) { clock.acc += now - clock.t0; clock.run = false; } else { clock.t0 = now; clock.run = true; } }
+  else if (op === 'reset') { clock.acc = 0; clock.t0 = now; }
+  saveClock(); presSync();
+}
+function presSync(){
+  if (!pres) return;
+  if (pres.closed) { pres = null; return; }
+  const s = state[cur] || {}, n = cur + 1 < SLIDES.length ? cur + 1 : -1;
+  try {
+    pres.postMessage({ deckP: 'state', deckTitle: document.title, cur, total: SLIDES.length, step: s.step || 0, steps: s.steps || 0,
+      title: titleOf(cur), notes: s.notes || '', bg: bgOf(cur), ready: !!s.ready, dark,
+      next: n < 0 ? null : { i: n, title: titleOf(n), bg: bgOf(n) }, titles: SLIDES.map((x, i) => titleOf(i)), clock }, '*');
+  } catch (e) {}
+}
+function openPresenter(){
+  if (pres && !pres.closed) { try { pres.focus(); } catch (e) {} presSync(); return; }
+  let w = null;
+  try { w = window.open('', 'deck-presenter', 'popup=yes,width=1240,height=780'); } catch (e) {}
+  if (!w) return say('Trình duyệt chặn cửa sổ bật lên: cho phép "pop-up" của trang này rồi bấm P lại', 6000);
+  let fresh = true;
+  try { fresh = !w.document.documentElement.hasAttribute('data-deck-presenter'); }
+  catch (e) { fresh = false; }                                 // không đọc được = cửa sổ người trình bày cũ (trước khi tải lại trang) → dùng lại
+  if (fresh) { const d = w.document; d.open(); d.write(presenterHTML()); d.close(); }
+  pres = w;
+  if (!clock.run && !clock.acc) { clock.t0 = Date.now(); clock.run = true; saveClock(); }   // đồng hồ bắt đầu khi mở cửa sổ người trình bày
+  presSync();
+  try { w.focus(); } catch (e) {}
+}
+// Lệnh từ cửa sổ người trình bày
+// Người trình bày bấm tiến/lùi khi màn chiếu đang màn đen / mở tổng quan / bảng phím → chỉ trả lại slide (không mất nhịp nào);
+// đi tới slide (ô chọn, Home/End) → đóng các lớp đó rồi đi
+function presCmd(d){
+  if (d.cmd === 'hello') return presSync();
+  if (d.cmd === 'nav') {
+    if (dark) return setBlack(false);
+    if (ovOpen || helpOpen) return closeOverlays();
+    return nav(d.dir < 0 ? -1 : 1, !!d.skip);
+  }
+  if (d.cmd === 'go') { if (dark) setBlack(false); closeOverlays(); return go(+d.i || 0); }
+  if (d.cmd === 'black') return setBlack();
+  if (d.cmd === 'clock') return clockCmd(d.op);
+  if (d.cmd === 'replay') return start(cur);
+}
+// Trang của cửa sổ người trình bày: màu/font lấy từ phong cách đang dùng (đọc biến CSS của bộ trình chiếu)
+function presenterHTML(){
+  const cs = getComputedStyle(document.documentElement);
+  const toks = ['--bg-rgb', '--surface-rgb', '--surface-hi-rgb', '--fg-rgb', '--ink', '--muted-rgb', '--accent-rgb', '--accent-hi-rgb', '--on-accent',
+    '--warn-rgb', '--danger-rgb', '--live-rgb', '--font-body', '--round']
+    .map(k => { const v = cs.getPropertyValue(k).trim(); return v ? k + ':' + v + ';' : ''; }).join('');
+  const links = [...document.querySelectorAll('link[rel="stylesheet"]')].filter(l => /fonts/i.test(l.getAttribute('href') || ''))
+    .map(l => '<link rel="stylesheet" href="' + l.href.replace(/"/g, '%22') + '">').join('');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  return '<!doctype html><html lang="vi" data-deck-presenter><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Người trình bày · ' + esc(document.title) + '</title>' + links +
+    '<style>:root{' + toks + 'color-scheme:' + (cs.colorScheme || 'dark') + '}' + PRES_CSS + '</style></head><body>' + PRES_BODY +
+    '<script>(' + presenterMain.toString() + ')();<\/script></body></html>';
+}
+const PRES_CSS = `
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:rgb(var(--bg-rgb));color:var(--ink);font-family:var(--font-body,system-ui,sans-serif);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+button,select{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid rgba(var(--fg-rgb),.12);background:rgba(var(--surface-rgb),.7)}
+.pos{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.pos b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.pos span{font-size:15px;color:rgba(var(--muted-rgb),.78)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(var(--fg-rgb),.22)}
+.dots i.on{background:rgb(var(--accent-hi-rgb))}
+.dots i.now{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.35)}
+.steptxt{font-size:15px;color:rgba(var(--muted-rgb),.78);font-variant-numeric:tabular-nums}
+.sp{flex:1}
+.timer{display:flex;align-items:center;gap:8px}
+.timer output{font-size:34px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.timer.paused output{color:rgba(var(--muted-rgb),.6)}
+.wall{font-size:15px;color:rgba(var(--muted-rgb),.78);font-variant-numeric:tabular-nums}
+.wall b{display:block;font-size:22px;color:var(--ink);font-weight:600}
+.btn{border:1px solid rgba(var(--fg-rgb),.18);background:rgba(var(--fg-rgb),.06);border-radius:calc(10px * var(--round,1));padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.3}
+.btn:hover{background:rgba(var(--fg-rgb),.12)}
+.btn:focus-visible{outline:2px solid rgb(var(--accent-hi-rgb));outline-offset:2px}
+.btn.icon{padding:8px 10px;min-width:40px}
+.btn.on{background:rgb(var(--accent-rgb));border-color:rgb(var(--accent-rgb));color:var(--on-accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,32%);gap:22px;padding:20px 22px;min-height:0}
+.notes{min-height:0;overflow:auto;padding-right:8px}
+.notes h1{margin:0 0 12px;font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(var(--muted-rgb),.7)}
+.notes .t{margin:0 0 16px;font-size:26px;font-weight:700;line-height:1.35;padding-top:.1em}
+.nb{font-size:var(--nfs,24px);line-height:1.6}
+.nb p{margin:0 0 .7em;padding:.1em .5em;border-left:3px solid transparent;border-radius:4px;transition:opacity .25s ease}
+.nb p.past{opacity:.5}
+.nb p.now{border-left-color:rgb(var(--accent-hi-rgb));background:rgba(var(--accent-rgb),.1)}
+.nb p .k{display:inline-block;margin-right:.5em;padding:0 .45em;border-radius:6px;font-size:.62em;font-weight:700;vertical-align:.18em;background:rgba(var(--fg-rgb),.1);color:rgba(var(--muted-rgb),.9)}
+.nb p.now .k{background:rgb(var(--accent-rgb));color:var(--on-accent)}
+.nb .empty{color:rgba(var(--muted-rgb),.6);font-size:18px}
+aside{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}
+.card{position:relative;aspect-ratio:16/9;border-radius:calc(12px * var(--round,1));overflow:hidden;flex:none;
+  background:radial-gradient(120% 90% at 72% 18%,rgba(var(--accent-rgb),.24),transparent 62%),rgba(var(--surface-hi-rgb),.95);box-shadow:0 0 0 1px rgba(var(--fg-rgb),.14)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--bg-rgb),0) 35%,rgba(var(--bg-rgb),.9))}
+.card span{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;font-size:15px;font-weight:700;line-height:1.35;padding-top:.12em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card em{position:absolute;left:10px;top:9px;z-index:1;font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(var(--bg-rgb),.75)}
+.card.now{box-shadow:0 0 0 2px rgb(var(--accent-rgb))}
+.lbl{margin:2px 0 -8px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(var(--muted-rgb),.7)}
+.left{font-size:14px;color:rgba(var(--muted-rgb),.85);margin:-6px 0 0}
+.end{padding:18px;border-radius:calc(12px * var(--round,1));border:1px dashed rgba(var(--fg-rgb),.2);color:rgba(var(--muted-rgb),.75);text-align:center}
+.blk{display:none;padding:8px 12px;border-radius:calc(10px * var(--round,1));background:rgba(var(--warn-rgb),.16);border:1px solid rgba(var(--warn-rgb),.5);font-weight:600;font-size:14px}
+.dark .blk{display:block}
+.bot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 22px;border-top:1px solid rgba(var(--fg-rgb),.12);background:rgba(var(--surface-rgb),.7)}
+.bot .keys{font-size:13px;color:rgba(var(--muted-rgb),.7)}
+select{max-width:260px;padding:8px 10px;border-radius:calc(10px * var(--round,1));border:1px solid rgba(var(--fg-rgb),.18);background:rgba(var(--surface-hi-rgb),1)}
+.lost{display:none;position:fixed;left:50%;top:12px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(var(--danger-rgb),.9);color:#fff;font-size:14px;font-weight:600} /* qa:allow-color */
+.gone .lost{display:block}
+@media (max-width:820px){main{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap}.card{width:calc(50% - 8px)}}
+@media (prefers-reduced-motion:reduce){.nb p{transition:none}}
+`;
+const PRES_BODY = `
+<div class="lost">Mất kết nối với bộ trình chiếu (cửa sổ chính đã đóng?)</div>
+<header class="top">
+  <div class="pos"><b id="pPos">–</b><span id="pTot"></span></div>
+  <div class="dots" id="pDots"></div><span class="steptxt" id="pStep"></span>
+  <div class="sp"></div>
+  <div class="timer" id="pTimer"><output id="pEl" title="Thời gian đã nói">00:00</output>
+    <button class="btn icon" id="pPause" type="button" title="Tạm dừng / chạy tiếp đồng hồ" aria-label="Tạm dừng hoặc chạy tiếp đồng hồ">⏸</button>
+    <button class="btn icon" id="pReset" type="button" title="Đặt lại đồng hồ về 0" aria-label="Đặt lại đồng hồ">↺</button></div>
+  <div class="wall">Bây giờ<b id="pClock">--:--</b></div>
+</header>
+<main>
+  <section class="notes" aria-label="Ghi chú người nói">
+    <h1>Ghi chú</h1>
+    <p class="t" id="pTitle"></p>
+    <div class="nb" id="pNotes"></div>
+  </section>
+  <aside>
+    <div class="blk">Đang màn đen — khán giả không thấy slide</div>
+    <p class="lbl">Đang chiếu</p>
+    <div class="card now" id="pCur"></div>
+    <p class="lbl">Tiếp theo</p>
+    <div id="pNext"></div>
+    <p class="left" id="pLeft"></p>
+  </aside>
+</main>
+<footer class="bot">
+  <button class="btn" id="pPrev" type="button">‹ Lùi</button>
+  <button class="btn" id="pNx" type="button">Tiếp ›</button>
+  <button class="btn" id="pBlack" type="button" title="Màn đen (B)">Màn đen</button>
+  <button class="btn" id="pReplay" type="button" title="Chạy lại hiệu ứng slide đang chiếu">Chạy lại</button>
+  <select id="pGo" aria-label="Đi tới slide"></select>
+  <button class="btn icon" id="pSm" type="button" title="Chữ ghi chú nhỏ hơn" aria-label="Chữ nhỏ hơn">A−</button>
+  <button class="btn icon" id="pLg" type="button" title="Chữ ghi chú to hơn" aria-label="Chữ to hơn">A+</button>
+  <div class="sp"></div>
+  <span class="keys">→ ← Space PageUp/Down: nhịp/slide · B: màn đen · Home/End</span>
+</footer>`;
+// Chạy BÊN TRONG cửa sổ người trình bày (được chép nguyên văn sang đó) — không dùng biến nào của bộ trình chiếu
+function presenterMain(){
+  const R = window.opener, $ = id => document.getElementById(id);
+  let S = null, last = 0, fs = 24, lastNotes = null, lastStep = -1;
+  try { fs = +localStorage.getItem('deckP-fs') || 24; } catch (e) {}
+  const send = (cmd, x) => { try { if (R && !R.closed) R.postMessage(Object.assign({ deckP: 'cmd', cmd }, x || {}), '*'); } catch (e) {} };
+  const two = n => String(n).padStart(2, '0');
+  const fmt = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600); return (h ? h + ':' + two(Math.floor(s / 60) % 60) : two(Math.floor(s / 60))) + ':' + two(s % 60); };
+  // Ô ảnh slide: chỉ vẽ lại khi đổi slide (bộ trình chiếu gửi trạng thái mỗi giây → vẽ lại liên tục sẽ nháy ảnh, tải lại file)
+  function card(el, info, num){
+    const sig = info ? num + '|' + info.title + '|' + (info.bg || []).join(',') : '';
+    if (el.dataset.sig === sig && el.childNodes.length) return;
+    el.dataset.sig = sig; el.textContent = '';
+    if (!info) return;
+    const list = info.bg || [];
+    if (list.length) { const img = new Image(); let k = 0; img.alt = ''; img.onerror = () => { if (k < list.length) img.src = list[k++]; else img.remove(); }; img.onerror(); el.appendChild(img); }
+    const em = document.createElement('em'); em.textContent = num; el.appendChild(em);
+    const sp = document.createElement('span'); sp.textContent = info.title; el.appendChild(sp);
+  }
+  // Ghi chú: đoạn bắt đầu bằng [1], [2]… (hoặc "Nhịp 2:") gắn với nhịp bấm → tô sáng đoạn đang nói, làm mờ đoạn đã qua
+  const MARK = /^\s*(?:\[(\d{1,2})\]|nhịp\s*(\d{1,2})\s*[:.\-–])\s*/i;
+  function notes(text, step){
+    const box = $('pNotes');
+    if (text !== lastNotes) {
+      lastNotes = text; box.textContent = '';
+      if (!text) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Slide này chưa có ghi chú (viết trong <aside class="notes"> của slide).'; box.appendChild(p); }
+      const paras = [];
+      (text || '').split('\n').forEach(line => {
+        if (!line.trim()) { paras.push(null); return; }
+        const m = MARK.exec(line), top = paras[paras.length - 1];
+        if (m || !top) paras.push({ k: m ? +(m[1] || m[2]) : null, t: line.replace(MARK, '') });
+        else top.t += ' ' + line.trim();
+      });
+      paras.filter(Boolean).forEach(o => {
+        const p = document.createElement('p');
+        if (o.k != null) { p.dataset.k = o.k; const b = document.createElement('span'); b.className = 'k'; b.textContent = 'Nhịp ' + o.k; p.appendChild(b); }
+        p.appendChild(document.createTextNode(o.t)); box.appendChild(p);
+      });
+      lastStep = -1;
+    }
+    if (step === lastStep) return;
+    lastStep = step;
+    let now = null;
+    box.querySelectorAll('p[data-k]').forEach(p => {
+      const k = +p.dataset.k; p.classList.toggle('now', k === step); p.classList.toggle('past', k < step);
+      if (k === step) now = p;
+    });
+    if (now) now.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function render(){
+    const s = S; if (!s) return;
+    document.title = 'Người trình bày · ' + (s.cur + 1) + '/' + s.total + ' · ' + s.deckTitle;
+    $('pPos').textContent = 'Slide ' + (s.cur + 1); $('pTot').textContent = '/ ' + s.total;
+    $('pDots').innerHTML = s.steps && s.steps <= 12 ? Array.from({ length: s.steps }, (_, k) => '<i class="' + (k < s.step ? 'on' : '') + (k === s.step - 1 ? ' now' : '') + '"></i>').join('') : '';
+    $('pStep').textContent = s.steps ? 'Nhịp ' + s.step + ' / ' + s.steps : 'Không có nhịp bấm';
+    $('pTitle').textContent = s.title;
+    notes(s.notes, s.step);
+    card($('pCur'), s, String(s.cur + 1));
+    const nx = $('pNext');
+    if (s.next) { nx.className = 'card'; card(nx, s.next, String(s.next.i + 1)); }
+    else { nx.className = 'end'; nx.dataset.sig = ''; nx.textContent = 'Hết bài — đây là slide cuối'; }
+    const left = s.steps - s.step;
+    $('pLeft').textContent = left > 0 ? 'Còn ' + left + ' nhịp trên slide này trước khi sang slide kế.' : '';
+    document.body.classList.toggle('dark', !!s.dark);
+    $('pBlack').classList.toggle('on', !!s.dark);
+    const sel = $('pGo');
+    if (sel.options.length !== s.titles.length || sel.dataset.sig !== s.titles.join('|')) {
+      sel.dataset.sig = s.titles.join('|'); sel.textContent = '';
+      s.titles.forEach((t, i) => { const o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + ' · ' + t; sel.appendChild(o); });
+    }
+    sel.value = String(s.cur);
+    tick();
+  }
+  function tick(){
+    const now = Date.now();
+    $('pClock').textContent = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    document.body.classList.toggle('gone', !R || R.closed || (S && now - last > 6000));
+    if (!S) return;
+    const c = S.clock;
+    $('pEl').textContent = fmt(c.acc + (c.run ? now - c.t0 : 0));
+    $('pTimer').classList.toggle('paused', !c.run);
+    $('pPause').textContent = c.run ? '⏸' : '▶';
+  }
+  const setFs = v => { fs = Math.max(16, Math.min(44, v)); document.documentElement.style.setProperty('--nfs', fs + 'px'); try { localStorage.setItem('deckP-fs', fs); } catch (e) {} };
+  setFs(fs);
+  addEventListener('message', e => {
+    const d = e.data;
+    if (e.source !== R || !d || d.deckP !== 'state') return;
+    S = d; last = Date.now(); render();
+  });
+  const NEXT = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'], PREV = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // Ô "Đi tới slide" đang giữ tiêu điểm: mũi tên để chọn như thường; Page Up/Down (bút trình chiếu) vẫn là tiến/lùi —
+    // nếu để ô chọn nhận, nó nhảy cóc vài slide một lúc
+    if (e.target.closest && e.target.closest('select') && e.key !== 'PageDown' && e.key !== 'PageUp') return;
+    if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+    const k = e.key, lk = k.toLowerCase();
+    if (NEXT.includes(k)) { e.preventDefault(); send('nav', { dir: 1, skip: e.shiftKey }); }
+    else if (PREV.includes(k)) { e.preventDefault(); send('nav', { dir: -1, skip: e.shiftKey }); }
+    else if (k === 'Home') { e.preventDefault(); send('go', { i: 0 }); }
+    else if (k === 'End' && S) { e.preventDefault(); send('go', { i: S.total - 1 }); }
+    else if (lk === 'b' || k === '.' || e.code === 'KeyB' || e.code === 'Period') { e.preventDefault(); send('black'); }
+  });
+  $('pPrev').onclick = () => send('nav', { dir: -1 });
+  $('pNx').onclick = () => send('nav', { dir: 1 });
+  $('pBlack').onclick = () => send('black');
+  $('pReplay').onclick = () => send('replay');
+  $('pPause').onclick = () => send('clock', { op: 'toggle' });
+  $('pReset').onclick = () => send('clock', { op: 'reset' });
+  $('pGo').onchange = e => { send('go', { i: +e.target.value }); e.target.blur(); };   // chọn xong → trả phím về trang (bút trình chiếu)
+  // Bấm chuột vào nút → bỏ tiêu điểm khỏi nút: Space/Enter sau đó là "tiến", không bấm lại nút vừa bấm (vd Màn đen, ‹ Lùi)
+  addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && e.detail > 0) b.blur(); });
+  $('pSm').onclick = () => setFs(fs - 2);
+  $('pLg').onclick = () => setFs(fs + 2);
+  send('hello');
+  setInterval(() => { tick(); if (!S || Date.now() - last > 1500) send('hello'); }, 500);   // bộ trình chiếu tải lại trang → tự nối lại
+}
+
+// ---------- Phím của bộ trình chiếu: B . O P H ? (slide đang giữ tiêu điểm thì deck.js chuyển lên bằng {deck:1, key}) ----------
+const RKEY = { KeyB: 'b', Period: '.', KeyO: 'o', KeyP: 'p', KeyH: 'h' };
+const runnerKey = e => { const k = (e.key || '').toLowerCase(); return k.length === 1 && 'b.oph?'.includes(k) ? k : (RKEY[e.code] || ''); };
+function action(k){
+  if (k === 'b' || k === '.') setBlack();
+  else if (k === 'o') { if (dark) setBlack(false); toggleOverview(); }
+  else if (k === 'p') openPresenter();
+  else if (k === 'h' || k === '?') { if (dark) setBlack(false); setHelp(); }
+}
+
+// Tin nhắn từ các slide (sẵn sàng / nhịp / đổi slide / nhảy đầu-cuối / toàn màn hình / rê chuột / phím B O P H)
+// và từ cửa sổ người trình bày ({deckP:'cmd'})
+addEventListener('message', e => {
+  const d = e.data;
+  if (d && d.deckP === 'cmd') {
+    if (e.source && e.source !== window && frames.every(f => f.contentWindow !== e.source) && (e.source === pres || d.cmd === 'hello')) {
+      pres = e.source; presCmd(d);
+    }
+    return;
+  }
+  const i = frames.findIndex(f => f.contentWindow === e.source);
+  if (!d || d.deck !== 1 || i < 0) return;
+  const s = state[i];
+  if (d.steps != null) s.steps = +d.steps || 0;
+  if (d.step != null) s.step = +d.step || 0;
+  if (d.ready) {
+    s.ready = true; s.v2 = d.v >= 2;
+    if (typeof d.title === 'string') s.title = d.title;
+    if (typeof d.notes === 'string') s.notes = d.notes;
+    if (typeof d.transition === 'string') s.transition = d.transition;
+    if (Array.isArray(d.bg)) s.bg = d.bg.filter(x => typeof x === 'string');
+    if (s.transition && !parseKind(s.transition))
+      console.warn('[Bộ trình chiếu] ' + SLIDES[i] + ': data-transition="' + s.transition + '" không hợp lệ → dùng "' + TRANSITION + '" (fade · cut · wipe · wipe-left/up/down · zoom · blur, thêm số ms ≤ 900)');
+    presSync();
+    if (i === cur) { start(i, entryEnd, entryBg); if (!dark && !ovOpen && !helpOpen) frames[i].focus(); if (queued) flush(); }
+  }
+  if (i === cur && (d.ready || d.step != null)) paint();
+  if (d.nav && i === cur) go(cur + d.nav, d.nav < 0);
+  if (d.jump != null && i === cur) go(d.jump < 0 ? SLIDES.length - 1 : d.jump);
+  if (d.fs) toggleFs();
+  if (d.move) showHud();
+  if (d.key && i === cur) action(String(d.key));
+});
+
+// Phím khi bộ trình chiếu đang giữ tiêu điểm (vd sau khi bấm nút ‹ ›, đang mở bảng, màn đen). Phím bấm trong slide do slide tự xử lý.
+const NEXT = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'], PREV = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key, rk = runnerKey(e);
+  if (helpOpen) {                                              // bảng trợ giúp: H ? Esc đóng; B . màn đen; các phím khác để yên
+    if (k === 'Escape' || rk === 'h' || rk === '?') { e.preventDefault(); setHelp(false); }
+    else if (rk === 'b' || rk === '.') { e.preventDefault(); setBlack(true); }
+    return;
+  }
+  if (ovOpen) {                                                // tổng quan: mũi tên chọn, Enter mở (nút tự xử lý), O/Esc đóng
+    if (k === 'Escape' || rk === 'o') { e.preventDefault(); toggleOverview(false); }
+    else if (rk === 'b' || rk === '.') { e.preventDefault(); setBlack(true); }
+    else ovKeys(e);
+    return;
+  }
+  if (dark) {                                                  // màn đen: B . hoặc phím tiến/lùi chỉ để bật lại (không đổi nhịp)
+    if (rk === 'b' || rk === '.' || k === 'Escape' || NEXT.includes(k) || PREV.includes(k)) { e.preventDefault(); setBlack(false); }
+    else if (rk === 'p') { e.preventDefault(); openPresenter(); }     // P, F không làm lộ slide → vẫn dùng được khi màn đen
+    else if (k === 'f' || k === 'F') toggleFs();
+    return;
+  }
+  if (e.target.closest && e.target.closest('button') && (k === ' ' || k === 'Enter')) return;
+  if (rk) { e.preventDefault(); return action(rk); }
+  if (NEXT.includes(k)) { e.preventDefault(); nav(1, e.shiftKey); }        // Shift + → : bỏ qua nhịp, sang slide sau
+  else if (PREV.includes(k)) { e.preventDefault(); nav(-1, e.shiftKey); }
+  else if (k === 'Home') { e.preventDefault(); go(0); }
+  else if (k === 'End') { e.preventDefault(); go(SLIDES.length - 1); }
+  else if (k === 'f' || k === 'F') toggleFs();
+  else if (k === 'r' || k === 'R') start(cur);
+});
+addEventListener('mousemove', showHud);
+// Bấm chuột vào slide lỗi/chưa sẵn sàng (thiếu file, thiếu deck.js) → tiêu điểm kẹt trong iframe, phím không tới đâu
+// → trả tiêu điểm về bộ trình chiếu (phím ← → vẫn đổi slide theo cách chờ 1,5 giây ở trên); slide đã lỗi quá 1,5 giây thì cú bấm = tiến.
+// (Cả cửa sổ mất tiêu điểm — vd chuyển sang cửa sổ người trình bày — thì bỏ qua.)
+addEventListener('blur', () => setTimeout(() => {
+  if (!document.hasFocus()) return;
+  const i = frames.indexOf(document.activeElement);
+  if (i < 0 || state[i].ready) return;
+  frames[i].blur();
+  if (i === cur && performance.now() - shownAt >= WAIT) nav(1);
+}, 0));
+document.getElementById('prev').addEventListener('click', () => nav(-1));
+document.getElementById('next').addEventListener('click', () => nav(1));
+document.getElementById('fs').addEventListener('click', toggleFs);
+document.getElementById('ovBtn').addEventListener('click', () => toggleOverview());
+document.getElementById('presBtn').addEventListener('click', openPresenter);
+document.getElementById('helpBtn').addEventListener('click', () => setHelp());
+// Bấm CHUỘT vào nút trên thanh điều khiển → trả tiêu điểm về slide. Nếu nút giữ tiêu điểm, Space/Enter sau đó sẽ "bấm lại" nút
+// (⛶ thoát toàn màn hình, ‹ lùi slide) thay vì tiến. Dùng bàn phím (Tab) để chọn nút thì giữ nguyên như thường.
+hud.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || !e.detail) return;
+  b.blur();
+  if (b.id !== 'presBtn') refocus();                           // nút người trình bày: không kéo tiêu điểm khỏi cửa sổ vừa mở
+});
+setTimeout(() => hint.classList.add('gone'), 6000);
+setInterval(() => { if (pres) presSync(); }, 1000);           // giữ cửa sổ người trình bày "còn kết nối"
+
+// Mở đúng slide nếu link có #2, #3…
+const fromHash = () => { const m = /^#(\d{1,2})$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+addEventListener('hashchange', () => go(fromHash()));
+go(fromHash());
+showHud();
+</script>
+</body>
+</html>

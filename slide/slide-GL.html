@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giải lao · Trở lại lúc 9h30</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.scrim{background:
+  radial-gradient(ellipse 14% 11% at 90% 5%,rgba(var(--bg-rgb),.6) 0%,rgba(var(--bg-rgb),.42) 60%,rgba(var(--bg-rgb),0) 100%),
+  linear-gradient(90deg,rgba(var(--bg-rgb),.86) 0%,rgba(var(--bg-rgb),.72) 36%,rgba(var(--bg-rgb),.36) 56%,rgba(var(--bg-rgb),0) 74%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.5) 0%,rgba(var(--bg-rgb),0) 22%,rgba(var(--bg-rgb),0) 70%,rgba(var(--bg-rgb),.6) 100%)}
+
+.ht-folio>span:last-child{color:rgba(var(--muted-rgb),.92)}   .rest{position:absolute;left:var(--margin);top:132px;width:900px;z-index:2}
+.rest .ht-kicker{margin-bottom:6px}
+.rest h1{font-size:64px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink-strong)}
+
+.cd{display:flex;align-items:baseline;margin-top:6px;margin-left:-14px;height:330px;
+  font-family:var(--font-display);font-style:italic;font-weight:800;font-size:320px;line-height:330px;
+  font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;filter:drop-shadow(0 10px 40px rgba(var(--bg-rgb),.6))}
+.cd i{display:block;box-sizing:content-box;width:.6em;padding:0 .14em;margin:0 -.14em;text-align:center;font-style:italic;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd i.c{width:.3em}
+.cd-bar{display:block;width:760px;height:4px;margin-top:16px;border-radius:2px;background:rgba(var(--fg-rgb),.2);overflow:hidden}
+.cd-bar i{display:block;width:100%;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent-hi),var(--accent));transform-origin:0 50%;transition:transform 1s linear}
+
+.back{margin-top:34px;font-size:52px;font-weight:800;letter-spacing:-.015em;line-height:1.2;color:var(--ink-strong)}
+.next{margin-top:10px;font-size:34px;line-height:1.36;font-weight:500;color:var(--ink);text-wrap:balance}
+.over{display:none}
+.het-gio .back .run,.het-gio .next .run{display:none}
+.het-gio .over{display:inline}
+
+.ht-qr{top:250px;right:490px}
+.bg-kb>#bgImg,.bg-kb>#bgVid{transform-origin:0% 100%;transform:scale(1.07)}
+</style>
+</head>
+<body data-room="hall" data-video="assets/sG.mp4" data-image="assets/sG.webp,assets/s2.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move" data-parallax="-8,-5">
+      <div class="bg-kb" style="--kb-origin:70% 78%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Giải lao</b></span><span>9h15 – 9h30</span></header>
+
+  <section class="rest">
+    <p class="ht-kicker anim" style="--d:.2s">Nghỉ 15 phút</p>
+    <h1 class="anim" style="--d:.3s">Giải lao</h1>
+    <div class="cd anim" style="--d:.5s" id="cd" role="timer" aria-label="Đồng hồ đếm ngược 15 phút"><i>1</i><i>5</i><i class="c">:</i><i>0</i><i>0</i></div>
+    <span class="cd-bar anim" style="--d:.7s" aria-hidden="true" data-qa-deco><i id="cdBar"></i></span>
+    <p class="back anim" style="--d:.9s"><span class="run">Trở lại lúc <span class="ht-gold">9h30.</span></span><span class="over">Mời anh chị <span class="ht-gold">ổn định chỗ ngồi.</span></span></p>
+    <p class="next anim" style="--d:1.05s">Kế tiếp: nhân viên AI làm marketing, kế toán và pháp chế.</p>
+  </section>
+
+  <aside class="ht-qr anim" style="--d:1.2s">
+    <img class="qr-img" src="assets/qr-cau-hoi.png" alt="Mã QR gửi câu hỏi">
+    <b>Gửi câu hỏi</b>
+    <span>Quét mã bằng Zalo</span>
+  </aside>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/sG.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+<script>
+/* Đồng hồ đếm ngược 15 phút, tính theo giờ thật của máy (không trôi khi trình duyệt chạy chậm). */
+(function(){
+  var TOTAL = 15 * 60, stage = document.getElementById('stage');
+  var cells = [].slice.call(document.querySelectorAll('#cd i:not(.c)')), bar = document.getElementById('cdBar');
+  var t0 = 0, iv = 0, shown = -1;
+  function show(sec){
+    if (sec === shown) return;
+    shown = sec;
+    var m = Math.floor(sec / 60), s = sec % 60, str = (m < 10 ? '0' : '') + m + (s < 10 ? '0' : '') + s;
+    for (var k = 0; k < 4; k++) cells[k].textContent = str.charAt(k);
+    bar.style.transform = 'scaleX(' + (sec / TOTAL) + ')';
+    stage.classList.toggle('het-gio', sec <= 0);
+  }
+  function stop(){ if (iv) { clearInterval(iv); iv = 0; } }
+  function tick(){
+    var left = Math.max(0, TOTAL - Math.floor((Date.now() - t0) / 1000));
+    show(left);
+    if (left <= 0) stop();
+  }
+  Deck.onPlay(function(){
+    stop(); shown = -1; show(TOTAL);
+    if (Deck.print) return;
+    t0 = Date.now(); iv = setInterval(tick, 250);
+  });
+  Deck.onHide(stop);
+})();
+</script>
+</body>
+</html>

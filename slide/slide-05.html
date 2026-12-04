@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide 05 · Một doanh nghiệp nhỏ. Năm nhân viên AI.</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.stage{--sx:1061px;--sy:811px}
+.scrim{background:
+  radial-gradient(ellipse 30% 26% at 16% 67%,rgba(var(--bg-rgb),.5),rgba(var(--bg-rgb),0) 100%),
+  radial-gradient(ellipse 22% 24% at 90% 67%,rgba(var(--bg-rgb),.62),rgba(var(--bg-rgb),0) 100%),
+  radial-gradient(ellipse 21% 27% at 55.3% 52%,rgba(var(--bg-rgb),.74) 0%,rgba(var(--bg-rgb),.6) 45%,rgba(var(--bg-rgb),0) 100%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.55) 0%,rgba(var(--bg-rgb),.12) 32%,rgba(var(--bg-rgb),0) 70%,rgba(var(--bg-rgb),.5) 100%)}
+
+.copy{top:132px;width:820px}
+.copy .ht-kicker{margin-bottom:10px}
+.copy h1{font-size:60px}
+
+.halo{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.halo path{fill:none;stroke-linecap:round}
+.halo .track{stroke:rgba(var(--fg-rgb),.2);stroke-width:2;opacity:0}
+.play .halo .track{animation:fade 1.6s ease .9s both}
+.halo .seg{stroke:var(--accent-hi);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;
+  filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.85));transition:stroke-dashoffset .9s var(--ease-out)}
+.halo .seg.step-on{stroke-dashoffset:0}
+
+.hub{position:absolute;left:var(--sx);top:calc(var(--sy) - 444px);width:640px;margin-left:-320px;z-index:2;text-align:center}
+.hub b{display:block;font-family:var(--font-display);font-style:italic;font-weight:800;font-size:320px;line-height:.8;letter-spacing:-.02em;
+  font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  padding:.12em .2em .06em;margin:-.12em -.2em -.06em;filter:drop-shadow(0 10px 40px rgba(var(--bg-rgb),.55))}
+.hub span{display:block;margin-top:14px;font-size:46px;font-weight:800;letter-spacing:-.01em;color:var(--ink-strong);text-shadow:0 4px 26px rgba(var(--bg-rgb),.8)}
+
+.node{position:absolute;z-index:3;width:0;height:0}
+.node i{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%);transition:background .5s ease .55s,box-shadow .5s ease .55s,opacity .5s ease .55s}
+.node .n-glow{width:120px;height:120px;opacity:0;background:radial-gradient(closest-side,rgba(var(--accent-hi-rgb),.5),rgba(var(--accent-rgb),0));mix-blend-mode:screen}
+.node .n-dot{width:20px;height:20px;background:rgb(var(--surface-hi-rgb));box-shadow:0 0 0 2px rgba(var(--fg-rgb),.45)}
+.node.step-on .n-glow{opacity:1}
+.node.step-on .n-dot{background:var(--accent-hi);box-shadow:0 0 0 6px rgba(var(--accent-rgb),.28),0 0 26px rgba(var(--accent-rgb),.95)}
+
+.lab{position:absolute;z-index:3;--step-delay:.5s}
+.lab b{display:block;font-size:36px;font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--ink-strong);text-shadow:0 3px 22px rgba(var(--bg-rgb),.7)}
+.lab span{display:block;margin-top:4px;font-size:30px;line-height:1.3;color:var(--ink);text-shadow:0 2px 18px rgba(var(--bg-rgb),.8)}
+.lab.l{text-align:right}
+.lab.c{text-align:center}
+</style>
+</head>
+<body data-room="hall" data-image="assets/s5.webp,assets/s1.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move">
+      <div class="bg-kb" style="--kb-origin:55.1% 74.4%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Mở đầu</b></span><span>7h40 – 8h00</span></header>
+
+  <svg class="halo" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="track" d="M611 811 A450 450 0 0 1 1511 811"/>
+    <path class="seg" pathLength="1" d="M611 811 A450 450 0 0 1 620.8 717.4" data-step="1" data-step-fx="none"/>
+    <path class="seg" pathLength="1" d="M620.8 717.4 A450 450 0 0 1 777.8 461.3" data-step="2" data-step-fx="none"/>
+    <path class="seg" pathLength="1" d="M777.8 461.3 A450 450 0 0 1 1061 361" data-step="3" data-step-fx="none"/>
+    <path class="seg" pathLength="1" d="M1061 361 A450 450 0 0 1 1344.2 461.3" data-step="4" data-step-fx="none"/>
+    <path class="seg" pathLength="1" d="M1344.2 461.3 A450 450 0 0 1 1511 811" data-step="5" data-step-fx="none"/>
+  </svg>
+
+  <section class="copy">
+    <p class="ht-kicker anim" style="--d:.2s">Cà Phê Đồi Mây · doanh nghiệp mẫu</p>
+    <h1><span class="mask"><span class="line" style="--d:.35s">Một doanh nghiệp nhỏ.</span></span></h1>
+  </section>
+
+  <div class="hub anim" style="--d:.8s"><b>5</b><span>nhân viên AI</span></div>
+
+  <div class="node" style="left:620.8px;top:717.4px" data-step="1" data-step-fx="none"><i class="n-glow" data-qa-deco></i><i class="n-dot"></i></div>
+  <div class="node" style="left:777.8px;top:461.3px" data-step="2" data-step-fx="none"><i class="n-glow" data-qa-deco></i><i class="n-dot"></i></div>
+  <div class="node" style="left:1061px;top:361px" data-step="3" data-step-fx="none"><i class="n-glow" data-qa-deco></i><i class="n-dot"></i></div>
+  <div class="node" style="left:1344.2px;top:461.3px" data-step="4" data-step-fx="none"><i class="n-glow" data-qa-deco></i><i class="n-dot"></i></div>
+  <div class="node" style="left:1501.2px;top:717.4px" data-step="5" data-step-fx="none"><i class="n-glow" data-qa-deco></i><i class="n-dot"></i></div>
+
+  <div class="lab l" style="right:1335px;top:676px" data-step="1"><b>Trợ lý cá nhân</b><span>Bản tin 7 giờ 30 mỗi sáng</span></div>
+  <div class="lab l" style="right:1244px;top:398px" data-step="2"><b>Bán hàng và<br>chăm sóc khách hàng</b><span>Trả lời Zalo, nhận đơn, gửi mã QR</span></div>
+  <div class="lab c" style="left:761px;width:600px;top:232px" data-step="3"><b>Marketing</b><span>Kế hoạch ra mắt, bài đăng</span></div>
+  <div class="lab" style="left:1414px;top:414px" data-step="4"><b>Kế toán</b><span>Hóa đơn thành sổ chi phí</span></div>
+  <div class="lab" style="left:1537px;top:676px" data-step="5"><b>Pháp chế</b><span>Soát hợp đồng<br>trước khi ký</span></div>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/s5.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+</body>
+</html>

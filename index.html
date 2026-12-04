@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#060B20">
-<title>Tài liệu xem trước · Tập huấn AI agents 04/12/2026</title>
-<meta name="description" content="Buổi tập huấn MIỄN PHÍ. Ba việc chuẩn bị trong 5 phút và lịch buổi tập huấn ứng dụng AI agents, sáng thứ Sáu 04/12/2026 tại Trường Đại học Thành Đông.">
+<title>Tài liệu sau buổi học · Tập huấn AI agents 04/12/2026</title>
+<meta name="description" content="Bộ slide, tờ phát tay, mã QR đăng ký đầu mối và gửi câu hỏi, nguồn số liệu của buổi tập huấn ứng dụng AI agents sáng 04/12/2026.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   --navy:#060B20; --sky:#000B37; --glass:#12204E;
   --fg:#F5F7FC; --fg-rgb:245,247,252;
   --amber:#F5A623; --gold:#FFD27A;
+  --line:rgba(255,210,122,.22);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -22,16 +23,17 @@ body{
   font-size:18px;line-height:1.62;
 }
 a{color:var(--gold)}
-.khung{max-width:600px;margin:0 auto;padding:0 24px}
+img{max-width:100%}
+.khung{max-width:640px;margin:0 auto;padding:0 24px}
 
-/* ---------- Trang bìa ---------- */
+/* ---------- Bìa ---------- */
 .bia{
   position:relative;min-height:100vh;min-height:100svh;
   background:var(--sky) url(anh/nen-cang-binh-minh.webp) center bottom/cover no-repeat;
   display:flex;flex-direction:column;
 }
 .bia::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(6,11,32,.62) 0%,rgba(6,11,32,.28) 46%,rgba(6,11,32,0) 70%,rgba(6,11,32,.55) 100%)}
+  background:linear-gradient(180deg,rgba(6,11,32,.66) 0%,rgba(6,11,32,.3) 44%,rgba(6,11,32,0) 66%,rgba(6,11,32,.7) 100%)}
 .bia .khung{position:relative;width:100%;flex:1;display:flex;flex-direction:column;padding-top:26px;padding-bottom:30px}
 .don-vi{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.35;color:rgba(var(--fg-rgb),.86)}
 .don-vi img{width:40px;height:40px;object-fit:contain;flex:none}
@@ -39,99 +41,126 @@ a{color:var(--gold)}
 .nhan{margin:44px 0 12px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
 h1{
   margin:0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
-  font-size:clamp(40px,11.5vw,62px);line-height:1.08;letter-spacing:-.01em;
+  font-size:clamp(40px,11.5vw,64px);line-height:1.08;letter-spacing:-.01em;
   background:linear-gradient(100deg,#FFE3A6 0%,var(--gold) 38%,var(--amber) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   padding-bottom:.08em;
 }
 .ten-buoi{margin:18px 0 0;font-size:19px;line-height:1.45;font-weight:500;max-width:22em}
-.noi{margin:16px 0 0;font-size:16px;line-height:1.5;color:rgba(var(--fg-rgb),.88)}
-.noi b{color:var(--fg);font-weight:600}
-.mien-phi{
-  margin:18px 0 0;padding:12px 16px;border-radius:14px;font-size:17px;line-height:1.45;
-  background:rgba(6,11,32,.55);border:1px solid rgba(255,210,122,.55);
-}
-.mien-phi b{color:var(--gold);font-weight:700;letter-spacing:.04em}
-.nut{
-  display:inline-block;margin-top:14px;padding:11px 18px;border-radius:999px;
-  border:1px solid rgba(255,210,122,.6);color:var(--gold);text-decoration:none;font-size:16px;font-weight:600;
-  background:rgba(6,11,32,.35);
-}
-.xuong{margin-top:auto;padding-top:40px;font-size:15px;color:rgba(var(--fg-rgb),.92);text-shadow:0 1px 10px rgba(6,11,32,.9)}
-.xuong b{color:var(--gold);font-weight:600}
+.noi{margin:12px 0 0;font-size:16px;line-height:1.5;color:rgba(var(--fg-rgb),.88)}
+
+/* Mục lục trên bìa */
+.muc-luc{margin-top:auto;padding-top:40px}
+.muc-luc p{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 10px rgba(6,11,32,.9)}
+.muc-luc nav{display:flex;flex-wrap:wrap;gap:8px}
+.muc-luc a{display:inline-block;padding:9px 15px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;color:var(--fg);
+  background:rgba(6,11,32,.55);border:1px solid rgba(255,210,122,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.muc-luc a.chinh{background:linear-gradient(100deg,#FFE3A6,var(--amber));color:var(--navy);border-color:transparent}
 
 /* ---------- Các phần ---------- */
-section{padding:56px 0 8px}
+section{padding:60px 0 8px;scroll-margin-top:10px}
 .so-phan{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
 h2{
-  margin:0 0 22px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
-  font-size:clamp(30px,8.4vw,40px);line-height:1.14;color:var(--gold);
+  margin:0 0 18px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
+  font-size:clamp(30px,8.4vw,42px);line-height:1.14;color:var(--gold);
 }
 p{margin:0 0 14px}
 .mo{color:rgba(var(--fg-rgb),.82)}
 b,strong{font-weight:600}
-.vang{color:var(--gold)}
+.hoa{color:var(--gold);font-weight:700;letter-spacing:.04em}
+
+/* Nút */
+.nut{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:999px;
+  font-size:17px;font-weight:700;text-decoration:none;line-height:1.25;text-align:center;
+  background:linear-gradient(100deg,#FFE3A6 0%,var(--gold) 40%,var(--amber) 100%);color:var(--navy);
+  box-shadow:0 10px 30px rgba(245,166,35,.22);
+}
+.nut.vien{background:rgba(6,11,32,.35);color:var(--gold);border:1px solid rgba(255,210,122,.6);box-shadow:none}
+.nut small{font-weight:500;font-size:14px;opacity:.8}
+.hang-nut{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+
+/* Khung mã QR */
+.the-qr{
+  display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:20px;padding:20px;border-radius:20px;
+  background:linear-gradient(160deg,#1a2a63,#12204E);border:1px solid rgba(255,210,122,.5);
+}
+.the-qr.nhe{border-color:rgba(255,210,122,.22);background:var(--glass)}
+.the-qr figure{margin:0;text-align:center}
+.the-qr figure img{display:block;width:132px;height:132px;border-radius:12px;background:#fff;padding:6px}
+.the-qr figcaption{margin-top:6px;font-size:12px;line-height:1.35;color:rgba(var(--fg-rgb),.7);max-width:132px}
+.the-qr .nut{width:100%}
+.the-qr p{margin:0 0 12px;font-size:16px;color:rgba(var(--fg-rgb),.86)}
 
 /* Danh sách có số lớn */
 ol.buoc{list-style:none;margin:0;padding:0;counter-reset:b}
-ol.buoc>li{counter-increment:b;position:relative;padding:18px 0 18px 58px;border-top:1px solid rgba(255,210,122,.22)}
-ol.buoc>li:last-child{border-bottom:1px solid rgba(255,210,122,.22)}
+ol.buoc>li{counter-increment:b;position:relative;padding:14px 0 14px 50px;border-top:1px solid var(--line)}
+ol.buoc>li:last-child{border-bottom:1px solid var(--line)}
 ol.buoc>li::before{
-  content:counter(b);position:absolute;left:0;top:10px;
-  font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:46px;line-height:1;color:var(--amber);
+  content:counter(b);position:absolute;left:0;top:6px;
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:40px;line-height:1;color:var(--amber);
 }
-ol.buoc b.dau{display:block;font-size:20px;line-height:1.3;margin-bottom:4px;color:var(--fg)}
-ol.buoc span{display:block;color:rgba(var(--fg-rgb),.84)}
+ol.buoc b{display:block;color:var(--fg)}
+ol.buoc span{display:block;color:rgba(var(--fg-rgb),.82)}
 
-.ghi{
-  margin:22px 0 0;padding:16px 18px;border-radius:14px;background:var(--glass);
-  border:1px solid rgba(255,210,122,.18);font-size:17px;
-}
-.ghi b{color:var(--gold)}
-.ghi.qua{border-color:rgba(255,210,122,.6);background:linear-gradient(160deg,#1a2a63,#12204E)}
-.lenh{display:block;margin-top:10px;padding:12px 14px;border-left:3px solid var(--amber);background:rgba(var(--fg-rgb),.07);border-radius:0 10px 10px 0;color:var(--fg);font-style:italic}
+/* Thẻ tài liệu có ảnh xem trước */
+.tai-lieu{margin-top:8px;border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--line)}
+.tai-lieu>img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.tai-lieu .ruot{padding:18px 20px 20px}
+.tai-lieu .ruot p{font-size:16px;color:rgba(var(--fg-rgb),.84)}
+.tai-lieu.doc{display:grid;grid-template-columns:140px 1fr}
+.tai-lieu.doc>img{height:100%;object-fit:cover;object-position:top;border-bottom:0;border-right:1px solid var(--line)}
+.meo{margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:rgba(var(--fg-rgb),.74)}
+.meo li{padding-left:18px;position:relative;margin-top:4px}
+.meo li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--amber)}
 
-/* Lịch */
-ol.lich{list-style:none;margin:0;padding:0 0 0 2px}
-ol.lich li{position:relative;padding:0 0 22px 26px;border-left:1px solid rgba(255,210,122,.3)}
-ol.lich li:last-child{padding-bottom:0;border-left-color:transparent}
-ol.lich li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--amber)}
-ol.lich time{display:block;font-weight:700;color:var(--gold);font-size:17px;letter-spacing:.01em}
-ol.lich span{display:block;font-size:17px;line-height:1.5}
-ol.lich li.nhe span{color:rgba(var(--fg-rgb),.72)}
-ol.lich li.nhe::before{background:rgba(255,210,122,.45)}
-ol.lich em{display:inline-block;margin-top:6px;font-style:normal;font-size:14px;font-weight:600;color:var(--navy);background:var(--gold);padding:2px 10px;border-radius:999px}
-
-/* Từ ngữ */
-dl{margin:0}
-dt{font-weight:700;color:var(--gold);font-size:19px;margin-top:20px}
-dt:first-child{margin-top:0}
-dd{margin:4px 0 0;color:rgba(var(--fg-rgb),.86)}
-
+/* Câu chốt */
 .cau-lon{
   font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
-  font-size:clamp(26px,7.4vw,34px);line-height:1.22;color:var(--fg);margin:0 0 18px;
+  font-size:clamp(26px,7.4vw,36px);line-height:1.22;color:var(--fg);margin:0 0 6px;
 }
 .cau-lon span{color:var(--gold)}
 
-h3{margin:26px 0 6px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
-ul.viec{margin:0;padding:0;list-style:none}
-ul.viec li{padding:12px 0;border-top:1px solid rgba(var(--fg-rgb),.14)}
-ul.viec li b{color:var(--fg)}
-ul.viec li span{color:rgba(var(--fg-rgb),.82)}
+/* Gói tải trọn bộ */
+.goi{margin-top:6px;padding:22px 20px;border-radius:20px;border:1px dashed rgba(255,210,122,.55);background:rgba(18,32,78,.55)}
+.goi ul{margin:12px 0 16px;padding-left:20px;font-size:16px;color:rgba(var(--fg-rgb),.86)}
+.goi li{margin-top:3px}
+.goi .ghi-nho{font-size:14px;color:rgba(var(--fg-rgb),.66);margin:12px 0 0}
 
-footer{margin-top:64px;padding:28px 0 44px;border-top:1px solid rgba(255,210,122,.22);font-size:14px;line-height:1.55;color:rgba(var(--fg-rgb),.66)}
+/* Nguồn */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:14px 34px 14px 0;position:relative;font-weight:700;font-size:17px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:26px;font-weight:400;color:var(--amber)}
+details[open] summary::after{content:"–"}
+summary small{display:block;font-weight:500;font-size:14px;color:rgba(var(--fg-rgb),.62)}
+details ul{margin:0 0 16px;padding:0;list-style:none}
+details li{padding:9px 0;border-top:1px solid rgba(var(--fg-rgb),.08);font-size:16px;line-height:1.5}
+details li:first-child{border-top:0}
+details li a{display:inline-block;margin-top:2px;font-size:14px;word-break:break-word}
+.luu-y{margin-top:18px;font-size:15px;color:rgba(var(--fg-rgb),.7)}
+
+footer{margin-top:64px;padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:rgba(var(--fg-rgb),.66)}
 footer p{margin:0 0 8px}
 
+@media (max-width:420px){
+  .the-qr{grid-template-columns:1fr}
+  .the-qr figure{display:none}
+  .tai-lieu.doc{grid-template-columns:104px 1fr}
+}
 @media (min-width:700px){
   body{font-size:19px}
   .bia .khung{padding-top:40px}
+  .the-qr figure img{width:150px;height:150px}
+  .the-qr figcaption{max-width:150px}
 }
 @media print{
   body{background:#fff;color:#111}
   .bia{min-height:auto;background:none}.bia::before{display:none}
-  h1,h2,.vang,dt,ol.lich time{color:#8a5a00;background:none;-webkit-text-fill-color:#8a5a00}
-  .nut,.xuong{display:none}
+  h1,h2,.hoa{color:#8a5a00;background:none;-webkit-text-fill-color:#8a5a00}
+  .muc-luc,.nut{display:none}
+  details{display:block}details>*{display:block}
 }
 </style>
 </head>
@@ -145,147 +174,214 @@ footer p{margin:0 0 8px}
       <div><span>Hiệp hội Doanh nghiệp thành&nbsp;phố Hải&nbsp;Phòng</span><span>Trường Đại học Thành Đông</span></div>
     </div>
 
-    <p class="nhan">Tài liệu xem trước</p>
-    <h1>Hẹn anh chị 7&nbsp;giờ&nbsp;30 sáng thứ&nbsp;Sáu.</h1>
+    <p class="nhan">Tài liệu sau buổi học</p>
+    <h1>Cảm ơn anh chị đã đến.</h1>
     <p class="ten-buoi">Tập huấn ứng dụng AI agents nâng cao hiệu quả quản trị &amp; điều hành doanh nghiệp</p>
-    <p class="noi"><b>Thứ Sáu 04/12/2026</b>, đón tiếp từ 7h15, bế mạc 11h30.<br>
-      Hội trường tầng 2 nhà A, Trường Đại học Thành Đông, số 3 Vũ Công Đán, phường Tứ Minh, thành phố Hải Phòng.</p>
-    <p class="mien-phi">Buổi tập huấn và 1 tháng đồng hành sau đó đều <b>MIỄN&nbsp;PHÍ</b>.<br>Quà của Trường: tài khoản Gemini Pro <b>MIỄN&nbsp;PHÍ</b> 1 năm.</p>
-    <div><a class="nut" href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Th%C3%A0nh+%C4%90%C3%B4ng" target="_blank" rel="noopener">Mở bản đồ chỉ đường</a></div>
+    <p class="noi">Sáng thứ Sáu 04/12/2026 · Trường Đại học Thành Đông, Hải Phòng</p>
 
-    <p class="xuong">Đọc hết trang này mất khoảng <b>4 phút</b>. Kéo xuống ↓</p>
+    <div class="muc-luc">
+      <p>Trong trang này</p>
+      <nav>
+        <a class="chinh" href="#dau-moi">Đăng ký đầu mối</a>
+        <a href="#cau-hoi">Gửi câu hỏi</a>
+        <a href="#slide">Bộ slide</a>
+        <a href="#to-phat-tay">Tờ phát tay</a>
+        <a href="#tron-bo">Tải trọn bộ</a>
+        <a href="#nguon">Nguồn số liệu</a>
+      </nav>
+    </div>
   </div>
 </header>
 
 <main class="khung">
 
-  <section id="chuan-bi">
-    <p class="so-phan">Phần 1</p>
-    <h2>Trước khi đến: ba việc, năm phút.</h2>
+  <section id="dau-moi">
+    <p class="so-phan">Việc nên làm trước</p>
+    <h2>Cử một đầu mối.</h2>
+    <p>Mỗi doanh nghiệp cử một người hiểu việc của công ty. <b>Không cần là người làm IT.</b>
+       Trường Đại học Thành Đông sẽ liên hệ đầu mối để báo lịch chương trình đồng hành 1 tháng.</p>
     <ol class="buoc">
-      <li><b class="dau">Mang điện thoại có Zalo, sạc đầy.</b>
-        <span>Điện thoại cần có mạng (4G hoặc Wi-Fi). Không cần mang máy tính. Không cần cài thêm ứng dụng nào.</span></li>
-      <li><b class="dau">Thử quét một mã QR bằng Zalo.</b>
-        <span>Trong buổi sẽ có vài mã QR chiếu trên màn hình. Cách quét ở Phần 3.</span></li>
-      <li><b class="dau">Nghĩ sẵn một việc lặp lại.</b>
-        <span>Việc nào ở công ty anh chị ngày nào cũng làm đi làm lại và tốn giờ nhất? Ví dụ: trả lời khách hỏi giá trên Zalo, nhập hóa đơn vào sổ chi phí. Ghi vào điện thoại, kèm một câu anh chị muốn hỏi diễn giả.</span></li>
+      <li><b>Chọn một việc lặp lại</b><span>Việc đang tốn giờ nhất, có quy trình, làm nhiều lần trong tuần.</span></li>
+      <li><b>Cử một đầu mối</b><span>Người sẽ cùng Trường làm thử việc đó.</span></li>
+      <li><b>Điền phiếu đăng ký</b><span>Phiếu có ô email nhận tài khoản Gemini Pro <span class="hoa" style="display:inline">MIỄN PHÍ</span> 1 năm do Trường cấp.</span></li>
     </ol>
-    <p class="ghi"><b>Toàn bộ buổi tập huấn và chương trình đồng hành 1 tháng sau đó đều MIỄN PHÍ.</b> Ban Tổ chức không thu bất kỳ khoản phí nào của anh chị.</p>
-    <p class="ghi"><b>Buổi này không thực hành trên máy và không dạy cài đặt.</b> Anh chị xem các nhân viên AI làm việc thật trên màn hình, tự nhắn thử qua Zalo, rồi hỏi diễn giả.</p>
-  </section>
-
-  <section id="thu-ai">
-    <p class="so-phan">Phần 2 · Dành cho anh chị chưa từng dùng AI</p>
-    <h2>Thử AI trong 5 phút tối nay.</h2>
-    <p>AI ở đây là một trợ lý trả lời bằng chữ: anh chị gõ hoặc nói một yêu cầu bằng tiếng Việt, nó viết câu trả lời. <span class="mo">Đã dùng ChatGPT hoặc Gemini rồi thì anh chị bỏ qua phần này.</span></p>
-    <ol class="buoc">
-      <li><b class="dau">Mở Gemini.</b>
-        <span>Trên điện thoại: vào CH Play (máy Android) hoặc App Store (iPhone), tìm “Google Gemini” rồi bấm Cài đặt. Không muốn cài thì mở trình duyệt, vào <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>.</span></li>
-      <li><b class="dau">Đăng nhập bằng Gmail.</b>
-        <span>Dùng tài khoản Gmail đang có trên điện thoại của anh chị. Bản miễn phí là đủ để thử.</span></li>
-      <li><b class="dau">Gõ thử một yêu cầu.</b>
-        <span>Ví dụ, gõ đúng câu này:</span>
-        <span class="lenh">Viết giúp tôi tin nhắn Zalo 3 câu, lịch sự, nhắc khách thanh toán hóa đơn đã quá hạn 5 ngày.</span>
-        <span style="margin-top:10px">Chưa ưng thì bảo nó sửa: “ngắn hơn”, “thân mật hơn”.</span></li>
-    </ol>
-    <p class="ghi"><b>Không dán vào AI:</b> mật khẩu, căn cước công dân, tên và số điện thoại khách, giá vốn, hợp đồng mật.</p>
-    <p class="ghi qua"><b>Quà của Trường Đại học Thành Đông:</b> mỗi anh chị dự buổi tập huấn được cấp một tài khoản <b>Gemini Pro MIỄN PHÍ trong 1 năm</b>. Hết 1 năm tài khoản tự quay về bản miễn phí, anh chị không phải trả khoản nào. Cách nhận sẽ được hướng dẫn tại buổi tập huấn.</p>
-    <p class="mo" style="margin-top:18px">Sáng thứ Sáu anh chị sẽ thấy bước tiếp theo: AI không chỉ trả lời, mà còn tự làm việc.</p>
-  </section>
-
-  <section id="quet-ma">
-    <p class="so-phan">Phần 3</p>
-    <h2>Cách quét mã QR bằng Zalo.</h2>
-    <ol class="buoc">
-      <li><b class="dau">Mở Zalo.</b>
-        <span>Ở màn hình danh sách tin nhắn.</span></li>
-      <li><b class="dau">Bấm biểu tượng mã QR.</b>
-        <span>Là ô vuông nhỏ ở góc trên bên phải, cạnh ô tìm kiếm.</span></li>
-      <li><b class="dau">Đưa máy vào mã, giữ yên.</b>
-        <span>Zalo tự nhận mã và mở trang hoặc mở cuộc trò chuyện.</span></li>
-    </ol>
-    <p class="ghi">Không tìm thấy biểu tượng? Mở <b>Camera</b> của điện thoại, hướng vào mã QR rồi bấm vào dòng chữ hiện ra trên màn hình.</p>
-  </section>
-
-  <section id="lich">
-    <p class="so-phan">Phần 4</p>
-    <h2>Sáng thứ Sáu có gì.</h2>
-    <ol class="lich">
-      <li class="nhe"><time>7h15 – 7h30</time><span>Đón tiếp đại biểu</span></li>
-      <li class="nhe"><time>7h30 – 7h40</time><span>Tuyên bố lý do, giới thiệu đại biểu. Khai mạc</span></li>
-      <li><time>7h40 – 8h00</time><span>Nhân viên AI agents có thể giúp doanh nghiệp giảm chi phí, tăng lợi nhuận và sức cạnh tranh như thế nào</span></li>
-      <li><time>8h00 – 9h15</time><span>Demo “nhân viên AI” ở các vị trí tiêu biểu: trợ lý cá nhân; bán hàng và chăm sóc khách hàng. Đại biểu tương tác trực tiếp qua Zalo để kiểm chứng</span><em>Cần điện thoại có Zalo</em></li>
-      <li class="nhe"><time>9h15 – 9h30</time><span>Giải lao</span></li>
-      <li><time>9h30 – 10h15</time><span>Demo “nhân viên AI” trong marketing, kế toán và pháp chế</span></li>
-      <li><time>10h15 – 10h35</time><span>Góc nhìn lãnh đạo: chi phí đầu tư, hiệu quả, an toàn dữ liệu và quy định pháp luật</span></li>
-      <li><time>10h35 – 11h20</time><span>Đại biểu trao đổi, hỏi đáp trực tiếp với diễn giả</span></li>
-      <li><time>11h20 – 11h30</time><span>Bước tiếp theo: doanh nghiệp cử đầu mối triển khai; chương trình đồng hành 1 tháng</span><em>Đồng hành 1 tháng: MIỄN PHÍ</em></li>
-      <li class="nhe"><time>11h30</time><span>Bế mạc</span></li>
-    </ol>
+    <div class="the-qr">
+      <div>
+        <p>Buổi tập huấn và chương trình đồng hành 1 tháng đều <span class="hoa">MIỄN PHÍ</span>.</p>
+        <a class="nut" href="https://forms.gle/r2NxUJG9Auko3BiV9" target="_blank" rel="noopener">Mở phiếu đăng ký đầu mối</a>
+      </div>
+      <figure>
+        <img src="tai-ve/ma-qr-dang-ky-dau-moi.png" alt="Mã QR mở phiếu đăng ký đầu mối" width="150" height="150">
+        <figcaption>Đang xem trên máy tính? Quét bằng Zalo trên điện thoại</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section id="cau-hoi">
-    <p class="so-phan">Phần 5</p>
-    <h2>Một câu hỏi để mang theo.</h2>
-    <p class="cau-lon">Nhân viên AI <span>khác gì</span> ChatGPT anh chị đang dùng?</p>
-    <p>Nhiều anh chị đã quen mở ChatGPT hoặc Gemini ra, hỏi một câu và nhận câu trả lời. Cả buổi sáng sẽ trả lời câu hỏi trên bằng việc thật: năm nhân viên AI của một cửa hàng mẫu làm việc ngay trên màn hình.</p>
-    <p class="mo">Khi xem từng demo, anh chị thử tự hỏi: việc này ở công ty mình ai đang làm, mỗi tuần mất bao nhiêu giờ?</p>
+    <p class="so-phan">Còn điều muốn hỏi</p>
+    <h2>Gửi câu hỏi cho diễn giả.</h2>
+    <p class="mo">Câu hỏi chưa kịp hỏi trong buổi, hoặc nảy ra khi về công ty thử làm. Phiếu không hỏi tên và số điện thoại.</p>
+    <div class="the-qr nhe">
+      <div>
+        <a class="nut vien" href="https://forms.gle/Wvku3XnJehUuFooLA" target="_blank" rel="noopener">Mở phiếu gửi câu hỏi</a>
+      </div>
+      <figure>
+        <img src="tai-ve/ma-qr-gui-cau-hoi.png" alt="Mã QR mở phiếu gửi câu hỏi cho diễn giả" width="150" height="150">
+        <figcaption>Quét bằng Zalo trên điện thoại</figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section id="tu-ngu">
-    <p class="so-phan">Phần 6</p>
-    <h2>Vài chữ sẽ nghe trong buổi.</h2>
-    <dl>
-      <dt>Chatbot</dt>
-      <dd>Công cụ hỏi và đáp như ChatGPT, Gemini bản web. Anh chị mở ra, gõ câu hỏi, nó trả lời bằng chữ.</dd>
-      <dt>Nhân viên AI (AI agents)</dt>
-      <dd>AI được giao hẳn một công việc, có sẵn tài liệu của công ty như bảng giá, chính sách, mẫu sổ. Nó tự làm tiếp các bước: ghi sổ, tạo file Excel, gửi tin Zalo. Người vẫn là người duyệt và quyết định.</dd>
-      <dt>Zalo bot</dt>
-      <dd>Một tài khoản Zalo do phần mềm trả lời tự động. Anh chị nhắn với nó như nhắn với một cửa hàng.</dd>
-      <dt>Demo</dt>
-      <dd>Phần chạy thật ngay trên màn hình để anh chị tận mắt xem.</dd>
-      <dt>Cà Phê Đồi Mây</dt>
-      <dd>Cửa hàng mẫu dùng trong các demo. Đây là doanh nghiệp không có thật; mọi tên, số liệu, số tài khoản của nó đều là mẫu.</dd>
-    </dl>
+  <section id="slide">
+    <p class="so-phan">Xem lại</p>
+    <h2>Bộ slide 37 trang.</h2>
+    <div class="tai-lieu">
+      <img src="anh/xem-truoc-slide.webp" alt="Slide 7 giờ 30 sáng: không ai soạn tin này" width="960" height="540">
+      <div class="ruot">
+        <p>Đủ năm nhân viên AI đã xem trong buổi: trợ lý cá nhân, bán hàng và chăm sóc khách hàng, marketing, kế toán, pháp chế; và góc nhìn lãnh đạo về chi phí, hiệu quả, an toàn dữ liệu, luật.</p>
+        <div class="hang-nut">
+          <a class="nut" href="slide/" target="_blank" rel="noopener">Xem slide có chuyển động</a>
+          <a class="nut vien" href="tai-ve/slide-tap-huan-ai-agents-04-12-2026.pdf" target="_blank" rel="noopener">Tải PDF <small>8 MB</small></a>
+        </div>
+        <ul class="meo">
+          <li>Trên điện thoại: xoay ngang cho to, vuốt hoặc chạm để chuyển slide.</li>
+          <li>Trên máy tính: bấm phím mũi tên; phím F để xem toàn màn hình; phím O để chọn slide.</li>
+          <li>Các con số minh họa có ghi chữ “minh họa” hoặc “ước tính” ngay trên slide.</li>
+          <li>Zalo bot dùng cho phần nhắn thử chỉ chạy trong buổi sáng 04/12/2026, nay đã dừng.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section id="nhan-thu">
-    <p class="so-phan">Phần 7</p>
-    <h2>Khi nhắn thử với Zalo bot.</h2>
-    <ul class="viec">
-      <li><b>Dùng tên và số điện thoại giả.</b> <span>Đây là cửa hàng mẫu, anh chị không cần đưa thông tin thật.</span></li>
-      <li><b>Không chuyển tiền.</b> <span>Bot có thể gửi mã QR thanh toán để minh họa. Anh chị chỉ xem, không quét để trả tiền.</span></li>
-      <li><b>Cứ hỏi như một khách hàng khó tính.</b> <span>Hỏi giá, đặt nhiều món, hỏi ngoài lề. Diễn giả sẽ chiếu mã QR của bot và hướng dẫn trong phần demo từ 8h00.</span></li>
-    </ul>
-  </section>
-
-  <section id="mang-ve">
-    <p class="so-phan">Phần 8 · Xem lại sau buổi học</p>
+  <section id="to-phat-tay">
+    <p class="so-phan">Mang về công ty</p>
     <h2>Việc làm được ngay thứ Hai.</h2>
-    <p class="mo">Để sẵn ở đây cho anh chị tiện xem lại sau buổi học.</p>
-
-    <h3>Ba việc cho người trực tiếp làm</h3>
-    <ul class="viec">
-      <li><b>Chặn lộ dữ liệu (5 phút).</b> <span>Tắt huấn luyện trong Cài đặt của ChatGPT (mục Data controls) và Gemini (mục Nhật ký). Không dán vào AI: mật khẩu, căn cước công dân, tên và số điện thoại khách, giá vốn, hợp đồng mật.</span></li>
-      <li><b>Tóm tắt bằng giọng nói (10 phút).</b> <span>Mở Gemini miễn phí, bấm micro và đọc lệnh nhờ tóm tắt một công văn mới hoặc một hợp đồng đã xóa tên.</span></li>
-      <li><b>Viết một trang sổ tay (15 phút).</b> <span>Ghi vào điện thoại 10 câu khách hay hỏi, hoặc 5 điều khoản hay vướng, để làm chuẩn cho AI.</span></li>
-    </ul>
-
-    <h3>Ba việc cho lãnh đạo</h3>
-    <ul class="viec">
-      <li><b>Chọn một việc lặp lại</b> <span>tốn giờ nhất để thử trong 30 ngày. Việc lẻ, làm một lần thì dùng chat là đủ.</span></li>
-      <li><b>Cử một đầu mối</b> <span>và ban hành quy tắc dữ liệu dài một trang.</span></li>
-      <li><b>Đăng ký đồng hành 1 tháng, MIỄN PHÍ,</b> <span>với Trường Đại học Thành Đông. Cách đăng ký sẽ được thông báo ở cuối buổi.</span></li>
-    </ul>
-
+    <div class="tai-lieu doc">
+      <img src="anh/xem-truoc-to-phat-tay.webp" alt="Tờ phát tay: việc làm được ngay thứ Hai" width="640" height="909">
+      <div class="ruot">
+        <p>Tờ phát tay khổ A5. Ba việc cho người trực tiếp làm, mỗi việc không quá 15 phút trên điện thoại. Ba việc cho lãnh đạo doanh nghiệp.</p>
+        <a class="nut vien" href="tai-ve/to-phat-tay-viec-lam-duoc-ngay-thu-hai.pdf" target="_blank" rel="noopener">Tải PDF <small>1,7 MB</small></a>
+      </div>
+    </div>
     <p class="cau-lon" style="margin-top:34px">Câu hỏi thì hỏi chatbot.<br><span>Công việc thì giao nhân viên AI.</span></p>
   </section>
 
-  <footer>
-    <p>Tài liệu của Ban Tổ chức buổi tập huấn ngày 04/12/2026: Hiệp hội Doanh nghiệp thành phố Hải Phòng và Trường Đại học Thành Đông.</p>
-    <p>Trang này không thu thập thông tin của người xem. Ảnh nền do AI tạo. Cập nhật ngày 03/12/2026.</p>
-  </footer>
+  <section id="tron-bo">
+    <p class="so-phan">Một lần tải, đủ cả</p>
+    <h2>Tải trọn bộ.</h2>
+    <div class="goi">
+      <p style="margin:0;font-size:16px">Một tệp nén gồm:</p>
+      <ul>
+        <li>Bộ slide 37 trang (PDF)</li>
+        <li>Bộ slide có chuyển động, mở được khi không có mạng (thư mục <b>Slide-co-chuyen-dong</b>, mở tệp <b>index.html</b> bằng Chrome)</li>
+        <li>Tờ phát tay A5 (PDF)</li>
+        <li>Hai mã QR: đăng ký đầu mối, gửi câu hỏi</li>
+        <li>Danh sách nguồn số liệu và điều luật</li>
+      </ul>
+      <a class="nut" href="tai-ve/tron-bo-tai-lieu-ai-agents-04-12-2026.zip" download>Tải tệp nén <small>15 MB</small></a>
+      <p class="ghi-nho">Nên tải trên máy tính. Trên điện thoại, xem thẳng từng mục ở trên sẽ tiện hơn.</p>
+    </div>
+  </section>
+
+  <section id="nguon">
+    <p class="so-phan">Để kiểm lại</p>
+    <h2>Nguồn số liệu và điều luật.</h2>
+    <p class="mo">Mỗi con số và điều luật nhắc trong buổi đều có nguồn dưới đây. Bấm vào từng nhóm để mở.</p>
+
+    <details>
+      <summary>Bối cảnh 2026 <small>Slide 1 · xem ngày 03/12/2026</small></summary>
+      <ul>
+        <li>194,9 nghìn doanh nghiệp rút lui khỏi thị trường trong 11 tháng năm 2026: Cục Thống kê, báo cáo đăng 03/12/2026.<br>
+          <a href="https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/" target="_blank" rel="noopener">nso.gov.vn · Báo cáo tình hình kinh tế – xã hội 11 tháng năm 2026</a></li>
+        <li>744.461 người hưởng trợ cấp thất nghiệp, lũy kế 11 tháng năm 2026: Tạp chí Kinh tế – Tài chính, 02/12/2026.<br>
+          <a href="https://ansinh.tapchikinhtetaichinh.vn/11-thang-nam-2026-so-nguoi-tham-gia-bao-hiem-xa-hoi-tang-9-3-174261.html" target="_blank" rel="noopener">ansinh.tapchikinhtetaichinh.vn</a></li>
+        <li>Khoảng 3.600 doanh nghiệp Hải Phòng dự kiến làm thủ tục giải thể trong cả năm 2026 (gồm đợt làm sạch mã số thuế): Báo cáo số 329/BC-UBND ngày 27/11/2026.<br>
+          <a href="https://haiphongnews.gov.vn/vn/dau-tu/hi-phng-nh-gi-tng-th-kt-qu-pht-trin-kinh-t-x-hi-nm-2026-tho-g-im-nghn-v-xc-lp-k-hoch-bt-ph-nm-2027-ct682.html" target="_blank" rel="noopener">haiphongnews.gov.vn</a> ·
+          <a href="https://baohaiphong.vn/thuc-day-doanh-nghiep-gia-nhap-thi-truong-tao-da-tang-truong-559486.html" target="_blank" rel="noopener">Báo Hải Phòng, 27/11/2026</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Tốn bao nhiêu? <small>Slide 30 · giá niêm yết tra ngày 02/12/2026, chưa VAT, ước tính cho doanh nghiệp mẫu</small></summary>
+      <ul>
+        <li>Claude Pro 20 USD mỗi tháng (khoảng 523.000 đ).<br>
+          <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a></li>
+        <li>Gemini trả phí (giá dùng qua API).<br>
+          <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">aistudio.google.com/docs/pricing</a></li>
+        <li>Thuê máy chủ chạy n8n, 130.000–250.000 đ mỗi tháng.<br>
+          <a href="https://cloudfly.vn/pricing" target="_blank" rel="noopener">cloudfly.vn/pricing</a> ·
+          <a href="https://vietnix.vn/vps/" target="_blank" rel="noopener">vietnix.vn/vps</a></li>
+        <li>Zalo Bot gói miễn phí: tối đa 50 người dùng mỗi bot.<br>
+          <a href="https://bot.zaloplatforms.com/" target="_blank" rel="noopener">bot.zaloplatforms.com</a></li>
+        <li>Tỷ giá bán USD của Vietcombank ngày 02/12/2026: 26.170 đ.<br>
+          <a href="https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-02" target="_blank" rel="noopener">vietcombank.com.vn · dữ liệu tỷ giá ngày 02/12/2026</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Hiệu quả ở đâu? <small>Slide 31</small></summary>
+      <ul>
+        <li>26% doanh nghiệp siêu nhỏ, nhỏ và vừa đã dùng AI tạo sinh; 8% đưa được AI vào hoạt động chính: số liệu OECD nêu tại hội thảo APEC, Hà Nội, tháng 7/2026.<br>
+          <a href="https://vneconomy.vn/techconnect/thuc-day-chuyen-doi-so-cho-doanh-nghiep-nho-sieu-nho-trong-ky-nguyen-ai.htm" target="_blank" rel="noopener">VnEconomy, 31/7/2026</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Dữ liệu có bị đem huấn luyện không? <small>Slide 32–33 · tra ngày 02/12/2026</small></summary>
+      <ul>
+        <li>Gemini API: bản miễn phí có thể dùng nội dung để cải thiện sản phẩm; bản trả phí thì không.<br>
+          <a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener">Điều khoản Gemini API</a></li>
+        <li>Claude: gói công ty và API mặc định không dùng để huấn luyện; gói cá nhân do người dùng tự bật, tắt.<br>
+          <a href="https://privacy.claude.com/en/articles/7996885-how-do-you-use-personal-data-in-model-training" target="_blank" rel="noopener">Anthropic · gói công ty</a> ·
+          <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank" rel="noopener">Anthropic · gói cá nhân</a></li>
+        <li>ChatGPT: gói cá nhân, kể cả gói trả tiền, bật chia sẻ dữ liệu theo mặc định; phải tự tắt trong Settings, Data controls.<br>
+          <a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener">OpenAI · Data controls FAQ</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Luật nói gì? <small>Slide 34 · tra ngày 02/12/2026</small></summary>
+      <ul>
+        <li>Luật Bảo vệ dữ liệu cá nhân, số 91/2025/QH15, có hiệu lực từ 01/01/2026.<br>
+          <a href="https://chinhphu.vn/?pageid=27160&amp;docid=214590&amp;classid=1&amp;typegroupid=3" target="_blank" rel="noopener">Văn bản trên chinhphu.vn</a></li>
+        <li>Nghị định 356/2025/NĐ-CP hướng dẫn Luật Bảo vệ dữ liệu cá nhân, có hiệu lực từ 01/01/2026.<br>
+          <a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=216387" target="_blank" rel="noopener">Văn bản trên vanban.chinhphu.vn</a></li>
+        <li>Mức phạt tới 3 tỷ đồng (Điều 8 Luật 91/2025/QH15); một số hành vi có mức riêng cao hơn. Mức phạt cụ thể theo Nghị định 330/2026/NĐ-CP, áp dụng từ 19/8/2026.<br>
+          <a href="https://www.bocongan.gov.vn/bai-viet/luat-bao-ve-du-lieu-ca-nhan-chinh-thuc-co-hieu-luc-thi-hanh-tu-ngay-01-01-2026-1767186124" target="_blank" rel="noopener">Bộ Công an</a> ·
+          <a href="https://baochinhphu.vn/muc-xu-phat-vi-pham-hanh-chinh-doi-voi-hanh-vi-vi-pham-ve-bao-ve-du-lieu-ca-nhan-102260822154959691.htm" target="_blank" rel="noopener">Báo Chính phủ</a></li>
+        <li>Luật Trí tuệ nhân tạo, số 134/2025/QH15, có hiệu lực từ 01/03/2026.<br>
+          <a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=216334&amp;classid=1&amp;typegroupid=3" target="_blank" rel="noopener">Văn bản trên vanban.chinhphu.vn</a></li>
+        <li>Nghị định 142/2026/NĐ-CP hướng dẫn Luật Trí tuệ nhân tạo, có hiệu lực từ 01/5/2026.<br>
+          <a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=218029" target="_blank" rel="noopener">Văn bản trên vanban.chinhphu.vn</a></li>
+        <li>Chữ ký số có giá trị như chữ ký tay; ảnh chữ ký dán vào tệp thì không phải chữ ký số (Điều 23 Luật Giao dịch điện tử 2023).<br>
+          <a href="https://hethongphapluat.com/luat-giao-dich-dien-tu-2023/dieu-23" target="_blank" rel="noopener">hethongphapluat.com · Điều 23</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Tờ phát tay <small>Tra ngày 02/12/2026</small></summary>
+      <ul>
+        <li>Tắt chia sẻ dữ liệu để huấn luyện trong ChatGPT: Settings, Data controls.<br>
+          <a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener">OpenAI · Data controls FAQ</a></li>
+        <li>Tắt lưu nhật ký trong Gemini: Cài đặt, Nhật ký.<br>
+          <a href="https://support.google.com/gemini/answer/13278892?hl=vi" target="_blank" rel="noopener">Trợ giúp Gemini</a></li>
+        <li>Bấm micro để nói với Gemini trên điện thoại.<br>
+          <a href="https://support.google.com/gemini/answer/14554984?hl=vi" target="_blank" rel="noopener">Trợ giúp Gemini</a></li>
+      </ul>
+    </details>
+
+    <p class="luu-y">Phần luật là thông tin tham khảo. Việc cụ thể của doanh nghiệp nên hỏi luật sư. Giá và chính sách của các hãng thay đổi thường xuyên, nên xem lại trang gốc trước khi mua.</p>
+  </section>
 
 </main>
+
+<footer>
+  <div class="khung">
+    <p><b>Hiệp hội Doanh nghiệp thành phố Hải Phòng</b> và <b>Trường Đại học Thành Đông</b></p>
+    <p>Cập nhật ngày 04/12/2026. Doanh nghiệp mẫu trong các demo là hư cấu. Ảnh nền tạo bằng AI.</p>
+    <p>Trang không thu thập thông tin người xem.</p>
+  </div>
+</footer>
+
 </body>
 </html>

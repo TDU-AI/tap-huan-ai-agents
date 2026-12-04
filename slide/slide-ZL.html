@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo đợt 1 · Đến lượt anh chị nhắn thử</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+body[data-sec="demo"] .copy{width:1160px}
+.zl-try{position:absolute;left:var(--margin);bottom:96px;width:1160px;z-index:2}
+.zl-try small{display:block;margin-bottom:16px;font-size:30px;font-weight:700;color:var(--accent-text)}
+.zl-try div{display:flex;flex-wrap:wrap;gap:16px}
+.zl-try q{quotes:none;padding:14px 28px 16px;border-radius:calc(28px * var(--round)) calc(28px * var(--round)) calc(28px * var(--round)) calc(8px * var(--round));
+  background:rgba(var(--surface-hi-rgb),.78);border:2px solid rgba(var(--fg-rgb),.24);font-size:34px;line-height:1.3;font-weight:600;color:var(--ink-strong);white-space:nowrap}
+.dm-see{width:1160px;bottom:auto;top:506px}
+.ht-qr{--qr:400px;top:226px}
+</style>
+</head>
+<body data-room="hall" data-sec="demo" data-kieu="a" data-image="assets/sB3.webp,assets/sB3.png,assets/s2.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move" data-parallax="-8,-5">
+      <div class="bg-kb" style="--kb-origin:70% 80%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Demo đợt 1</b></span><span>8h00 – 9h15</span></header>
+
+  <section class="copy">
+    <p class="ht-kicker anim" style="--d:.2s">Đại biểu kiểm chứng qua Zalo</p>
+    <h1>
+      <span class="mask"><span class="line" style="--d:.35s">Đến lượt anh chị</span></span>
+      <span class="mask"><span class="line hl" style="--d:.5s">nhắn thử.</span></span>
+    </h1>
+    <p class="dm-sub anim" style="--d:.9s">Dùng tên và số điện thoại giả. Không chuyển tiền thật.</p>
+  </section>
+
+  <section class="zl-try" data-step="1">
+    <small>Thử nhắn</small>
+    <div>
+      <q>Thứ Hai có mở cửa không?</q>
+      <q>2 vé người lớn hết bao nhiêu?</q>
+      <q>Tranh gốc T03 bán giá bao nhiêu?</q>
+    </div>
+  </section>
+
+  <section class="dm-see">
+    <ol>
+      <li class="anim" style="--d:1.1s"><i aria-hidden="true">1</i><span>Quét mã bằng Zalo</span></li>
+      <li class="anim" style="--d:1.25s"><i aria-hidden="true">2</i><span>Nhắn: Xin chào</span></li>
+      <li class="anim" style="--d:1.4s"><i aria-hidden="true">3</i><span>Hỏi như khách hàng</span></li>
+    </ol>
+  </section>
+
+  <aside class="ht-qr anim" style="--d:1s">
+    <div class="qr-wait">Bot demo<br>đã kết thúc<br>sau buổi<br>tập huấn</div>
+    <b>Bot Phòng Tranh (Mẫu)</b>
+    <span>Chỉ dùng trong buổi sáng 04/12/2026</span>
+  </aside>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/sB3.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+</body>
+</html>

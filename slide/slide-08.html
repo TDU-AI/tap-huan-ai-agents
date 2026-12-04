@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide 08 · Sáng nay không chỉ ngồi nghe.</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="deck/deck.css" rel="stylesheet">
+<link href="deck/theme.css" rel="stylesheet">
+<link href="deck/hoi-truong.css" rel="stylesheet">
+<style>
+.scrim{background:
+  linear-gradient(180deg,rgba(var(--bg-rgb),.68) 0%,rgba(var(--bg-rgb),.62) 50%,rgba(var(--bg-rgb),.58) 64%,rgba(var(--bg-rgb),.22) 78%,rgba(var(--bg-rgb),.04) 88%,rgba(var(--bg-rgb),.5) 100%)}
+
+.copy{top:132px;width:1400px}
+.copy .ht-kicker{margin-bottom:10px}
+.copy h1{font-size:84px}
+
+.road{position:absolute;left:var(--margin);top:478px;width:1300px;height:4px;z-index:2}
+.road i{position:absolute;left:0;top:0;height:100%;border-radius:2px}
+.road .r-track{width:100%;background:rgba(var(--fg-rgb),.2)}
+.road .r-lit{width:100%;background:linear-gradient(90deg,var(--accent-hi),var(--accent));box-shadow:0 0 14px rgba(var(--accent-rgb),.7);
+  transform-origin:0 50%;transform:scaleX(0);transition:transform 1s var(--ease-out)}
+.stage[data-at="1"] .r-lit{transform:scaleX(.01)}
+.stage[data-at="2"] .r-lit{transform:scaleX(.335)}
+.stage[data-at="3"] .r-lit{transform:scaleX(1)}
+
+.stop{position:absolute;top:404px;width:400px;z-index:3}
+.stop.s1{left:120px}.stop.s2{left:550px}.stop.s3{left:980px}
+.stop time{display:block;height:44px;font-size:30px;font-weight:700;letter-spacing:.01em;color:var(--accent-text);opacity:0;transition:opacity .6s ease .2s}
+.stop .dot{display:block;width:22px;height:22px;margin:21px 0 0 0;border-radius:50%;background:rgb(var(--surface-hi-rgb));box-shadow:0 0 0 2px rgba(var(--fg-rgb),.45);
+  transition:background .5s ease .2s,box-shadow .5s ease .2s}
+.stop h2{margin-top:30px;font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ink-strong);opacity:.3;transition:opacity .6s ease .2s}
+.stop p{margin-top:10px;font-size:30px;line-height:1.34;color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .6s ease .35s,transform .6s var(--ease-out) .35s}
+.stop.step-on time,.stop.step-on h2{opacity:1}
+.stop.step-on p{opacity:1;transform:none}
+.stop.step-on .dot{background:var(--accent-hi);box-shadow:0 0 0 6px rgba(var(--accent-rgb),.28),0 0 24px rgba(var(--accent-rgb),.95)}
+
+.qr{position:absolute;right:var(--margin);top:300px;width:360px;z-index:3;padding:26px 26px 24px;border-radius:calc(28px * var(--round));text-align:center;
+  background:rgba(var(--surface-hi-rgb),.72);border:2px solid rgba(var(--accent-rgb),.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 30px 80px rgba(var(--bg-rgb),.6),0 0 70px rgba(var(--accent-rgb),.16),inset 0 1px 0 rgba(var(--fg-rgb),.14)}
+.qr-img{display:block;width:308px;height:308px;border-radius:calc(14px * var(--round));background:rgb(var(--fg-rgb))}
+.qr-wait{display:grid;place-items:center;width:308px;height:308px;border-radius:calc(14px * var(--round));
+  border:3px dashed rgba(var(--fg-rgb),.4);font-size:30px;line-height:1.35;font-weight:600;color:var(--ink)}
+.qr b{display:block;margin-top:18px;font-size:36px;font-weight:800;color:var(--accent-text);line-height:1.2}
+.qr span{display:block;margin-top:4px;font-size:30px;color:var(--ink)}
+</style>
+</head>
+<body data-room="hall" data-image="assets/s8.webp,assets/s2.webp">
+<div class="stage" id="stage">
+
+  <div class="bg">
+    <div class="bg-move" data-parallax="-8,-5">
+      <div class="bg-kb" style="--kb-origin:46% 80%">
+        <img id="bgImg" alt="">
+        <video id="bgVid" muted loop playsinline autoplay preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="ht-folio anim" style="--d:1.2s" data-qa-meta><span>Nhân viên AI agents · <b>Mở đầu</b></span><span>7h40 – 8h00</span></header>
+
+  <section class="copy">
+    <p class="ht-kicker anim" style="--d:.2s">Ba việc của anh chị</p>
+    <h1><span class="mask"><span class="line" style="--d:.35s">Sáng nay <span class="ht-gold">không chỉ ngồi nghe.</span></span></span></h1>
+  </section>
+
+  <div class="road anim" style="--d:.9s" aria-hidden="true"><i class="r-track"></i><i class="r-lit"></i></div>
+
+  <article class="stop s1" data-step="1" data-step-fx="none">
+    <time>8h00 và 9h30</time><i class="dot"></i>
+    <h2>Xem tận mắt</h2>
+    <p>Năm nhân viên AI<br>làm việc thật</p>
+  </article>
+  <article class="stop s2" data-step="2" data-step-fx="none">
+    <time>Trong đợt 8h00</time><i class="dot"></i>
+    <h2>Tự tay thử</h2>
+    <p>Nhắn Zalo cho<br>nhân viên AI bán hàng</p>
+  </article>
+  <article class="stop s3" data-step="3" data-step-fx="none">
+    <time>10h35</time><i class="dot"></i>
+    <h2>Hỏi cho ra lẽ</h2>
+    <p>Hỏi đáp trực tiếp.<br>Gửi câu hỏi từ bây giờ</p>
+  </article>
+
+  <aside class="qr" data-step="3" style="--step-delay:.5s">
+    <img class="qr-img" src="assets/qr-cau-hoi.png" alt="Mã QR gửi câu hỏi">
+    <b>Gửi câu hỏi</b>
+    <span>Quét mã bằng Zalo</span>
+  </aside>
+
+  <div class="ph-badge">Chưa có ảnh nền · thả ảnh vào assets/s8.png</div>
+  <div class="credit" data-qa-meta>Hình nền tạo bằng AI</div>
+</div>
+
+<script src="deck/deck.js"></script>
+<script>
+/* Nét sáng của đường đi chạy tới trạm vừa bật: ghi nhịp hiện tại vào .stage[data-at] (đếm số trạm đang có lớp step-on). */
+(function(){
+  var stage=document.getElementById('stage'), stops=[].slice.call(document.querySelectorAll('.stop'));
+  function sync(){stage.setAttribute('data-at',stops.filter(function(s){return s.classList.contains('step-on')}).length)}
+  new MutationObserver(sync).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
+  sync();
+})();
+</script>
+</body>
+</html>
